@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.className='js';</script>
+<noscript><style>html.js .reveal{opacity:1!important;transform:none!important}</style></noscript>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The DM Awaits — An AI-Powered Tabletop RPG</title>
+<meta name="description" content="The DM Awaits is a desktop roleplaying game with a living AI Dungeon Master at its heart. Ten original worlds, deep mechanics, and a story that remembers everything you do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Share+Tech+Mono&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#08081a; --dkblue:#101030; --panel:#14122a; --panel2:#1b1838;
+    --gold:#c9a96e; --bright:#f4d078; --red:#c63c36; --green:#39c828;
+    --cyan:#00b4d4; --purple:#7846a0; --white:#ecebdc; --grey:#8a8aa0;
+    --line:rgba(201,169,110,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black); color:var(--white);
+    font-family:'Share Tech Mono',monospace; line-height:1.7;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Cinzel',serif;letter-spacing:.02em}
+  ::selection{background:var(--gold);color:var(--black)}
+
+  /* ---------- Starfield + portal background ---------- */
+  .bg-layer{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(ellipse at 50% 18%, rgba(120,70,160,.28), transparent 55%),
+    radial-gradient(ellipse at 50% 18%, rgba(0,180,212,.14), transparent 38%),
+    linear-gradient(180deg,#0b0b22 0%,#08081a 60%,#060610 100%);}
+  #stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9}
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  /* ---------- Pixel border strip ---------- */
+  .pixstrip{height:10px;width:100%;background-image:repeating-linear-gradient(90deg,
+    var(--gold) 0 10px, transparent 10px 20px, var(--red) 20px 30px, transparent 30px 40px,
+    var(--cyan) 40px 50px, transparent 50px 60px, var(--purple) 60px 70px, transparent 70px 80px,
+    var(--green) 80px 90px, transparent 90px 100px);
+    image-rendering:pixelated;}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+
+  /* ---------- Nav ---------- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:rgba(8,8,26,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:1.1rem;
+    color:var(--bright);letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand .gem{width:14px;height:14px;background:var(--cyan);
+    box-shadow:0 0 0 3px var(--black),0 0 0 5px var(--gold);transform:rotate(45deg)}
+  .navlinks{display:flex;gap:26px}
+  .navlinks a{color:var(--grey);text-decoration:none;font-size:.82rem;letter-spacing:.12em;
+    text-transform:uppercase;transition:color .2s,text-shadow .2s}
+  .navlinks a:hover{color:var(--bright);text-shadow:0 0 12px rgba(244,208,120,.5)}
+  @media(max-width:680px){.navlinks{display:none}}
+
+  /* ---------- Hero ---------- */
+  header.hero{position:relative;text-align:center;padding:90px 0 70px;overflow:hidden}
+  .portal{position:relative;width:300px;height:300px;margin:0 auto 30px;
+    display:flex;align-items:center;justify-content:center}
+  .ring{position:absolute;border-radius:50%;border:3px solid;animation:spin linear infinite}
+  .ring:nth-child(1){width:300px;height:300px;border-color:var(--purple) transparent var(--purple) transparent;animation-duration:18s}
+  .ring:nth-child(2){width:240px;height:240px;border-color:transparent var(--cyan) transparent var(--cyan);animation-duration:13s;animation-direction:reverse}
+  .ring:nth-child(3){width:180px;height:180px;border-color:var(--gold) transparent var(--gold) transparent;animation-duration:9s}
+  .ring:nth-child(4){width:120px;height:120px;border-color:transparent var(--bright) transparent var(--bright);animation-duration:6s;animation-direction:reverse}
+  .core{width:90px;height:90px;border-radius:50%;
+    background:radial-gradient(circle,#fff,var(--bright) 35%,var(--gold) 60%,var(--purple) 100%);
+    box-shadow:0 0 40px 12px rgba(244,208,120,.55),0 0 90px 30px rgba(120,70,160,.4);
+    animation:pulse 3.5s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.12);opacity:1}}
+
+  .hero h1{font-family:'Cinzel Decorative',serif;font-weight:900;
+    font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;color:var(--white);
+    text-shadow:0 0 30px rgba(120,70,160,.6);margin-bottom:14px}
+  .hero h1 .a{color:var(--bright)}
+  .hero .tag{font-size:clamp(.85rem,2vw,1.05rem);color:var(--gold);letter-spacing:.22em;
+    text-transform:uppercase;margin-bottom:8px}
+  .hero .sub{max-width:620px;margin:18px auto 0;color:var(--grey);font-size:1rem}
+  .cta{display:flex;gap:16px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+  .btn{font-family:'Cinzel',serif;font-weight:600;font-size:.85rem;letter-spacing:.14em;
+    text-transform:uppercase;text-decoration:none;padding:14px 30px;border:2px solid var(--gold);
+    color:var(--bright);background:transparent;cursor:pointer;position:relative;
+    transition:.25s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+  .btn:hover{background:var(--gold);color:var(--black);box-shadow:0 0 24px rgba(201,169,110,.5)}
+  .btn.cyan{border-color:var(--cyan);color:var(--cyan)}
+  .btn.cyan:hover{background:var(--cyan);color:var(--black);box-shadow:0 0 24px rgba(0,180,212,.5)}
+  .btn.gold{background:var(--gold);color:var(--black);box-shadow:0 0 18px rgba(201,169,110,.35)}
+  .btn.gold:hover{background:var(--bright);box-shadow:0 0 30px rgba(244,208,120,.6)}
+  .navlinks a.dl{color:var(--gold);font-weight:600}
+  .badge{display:inline-block;margin-top:30px;font-size:.72rem;letter-spacing:.2em;
+    color:var(--grey);border:1px solid var(--line);padding:6px 16px;text-transform:uppercase}
+  .badge b{color:var(--green)}
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:70px 0;position:relative}
+  .eyebrow{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);
+    margin-bottom:12px;display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:'';width:28px;height:2px;background:var(--cyan)}
+  .sec-title{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--white);margin-bottom:18px;font-weight:700}
+  .sec-intro{max-width:680px;color:var(--grey);font-size:1.02rem;margin-bottom:42px}
+
+  /* reveal on scroll — only hidden when JS is active (html.js), so content
+     is always visible if scripts fail or are disabled */
+  html.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  html.js .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html.js .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  /* ---------- Pitch / intro band ---------- */
+  .intro-band{background:linear-gradient(180deg,transparent,rgba(20,18,42,.6),transparent);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .intro-band .big{font-family:'Cinzel',serif;font-size:clamp(1.3rem,3.2vw,2rem);
+    line-height:1.5;color:var(--white);max-width:880px}
+  .intro-band .big em{color:var(--bright);font-style:normal}
+
+  /* ---------- Worlds ---------- */
+  .worlds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .world{background:var(--panel);border:1px solid var(--line);padding:20px 18px;
+    position:relative;overflow:hidden;transition:.3s;cursor:default}
+  .world::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent,var(--gold))}
+  .world:hover{transform:translateY(-5px);border-color:var(--accent,var(--gold));
+    box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .world .wt{font-family:'Cinzel',serif;font-weight:700;font-size:1.05rem;color:var(--white);margin-bottom:6px}
+  .world .wd{font-size:.82rem;color:var(--grey);line-height:1.5}
+  .world .wi{font-size:1.4rem;margin-bottom:10px;filter:saturate(.9)}
+
+  /* ---------- Stats ---------- */
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .statcard{display:flex;gap:16px;align-items:flex-start;background:var(--panel);
+    border:1px solid var(--line);border-left:4px solid var(--accent,var(--gold));padding:18px}
+  .statcard .ico{width:46px;height:46px;flex:none;display:grid;place-items:center;
+    border:2px solid var(--accent,var(--gold));font-size:1.4rem;background:var(--panel2)}
+  .statcard .sn{font-family:'Cinzel',serif;font-weight:700;color:var(--accent,var(--gold));
+    font-size:1rem;margin-bottom:3px;letter-spacing:.05em}
+  .statcard .sd{font-size:.82rem;color:var(--grey);line-height:1.5}
+
+  /* ---------- Feature layers ---------- */
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.layers{grid-template-columns:1fr}}
+  .layer{background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);padding:26px 24px;position:relative}
+  .layer h3{font-size:1.15rem;margin-bottom:4px;color:var(--white)}
+  .layer .lk{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .layer ul{list-style:none}
+  .layer li{font-size:.86rem;color:var(--grey);padding:8px 0 8px 22px;position:relative;
+    border-bottom:1px dashed rgba(138,138,160,.15)}
+  .layer li:last-child{border-bottom:0}
+  .layer li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+  .layer li b{color:var(--white);font-weight:400;font-family:'Cinzel',serif}
+
+  /* ---------- Stats / numbers strip ---------- */
+  .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  @media(max-width:680px){.numbers{grid-template-columns:repeat(2,1fr);gap:30px 12px}}
+  .num .n{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:clamp(2rem,5vw,3.4rem);
+    color:var(--bright);line-height:1;text-shadow:0 0 20px rgba(244,208,120,.35)}
+  .num .l{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-top:8px}
+
+  /* ---------- Balance table ---------- */
+  .baltable{width:100%;border-collapse:collapse;font-size:.86rem}
+  .baltable th{background:var(--purple);color:var(--white);font-family:'Cinzel',serif;
+    font-weight:600;padding:12px;text-align:center;letter-spacing:.05em}
+  .baltable th:first-child{text-align:left}
+  .baltable td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:center;color:var(--grey)}
+  .baltable td:first-child{text-align:left;color:var(--white);font-family:'Cinzel',serif}
+  .baltable tr:hover td{background:rgba(120,70,160,.08)}
+  .baltable .hl{color:var(--bright);font-weight:700}
+
+  /* ---------- Quote / DM band ---------- */
+  .dmband{text-align:center;background:
+    radial-gradient(ellipse at 50% 50%,rgba(120,70,160,.18),transparent 70%)}
+  .dmquote{font-family:'Cinzel',serif;font-size:clamp(1.2rem,3vw,1.9rem);line-height:1.6;
+    max-width:820px;margin:0 auto;color:var(--white);font-style:italic}
+  .dmquote .q{color:var(--cyan)}
+  .dmattr{margin-top:22px;color:var(--gold);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+
+  /* ---------- Footer ---------- */
+  footer{padding:54px 0 40px;border-top:1px solid var(--line);text-align:center;
+    background:linear-gradient(180deg,transparent,rgba(20,18,42,.5))}
+  footer .fbrand{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:1.4rem;
+    color:var(--bright);margin-bottom:10px}
+  footer .fline{color:var(--grey);font-size:.82rem;margin-bottom:6px}
+  footer .ftag{color:var(--gold);font-style:italic;font-family:'Cinzel',serif;
+    font-size:1rem;margin:18px 0}
+  footer .legal{color:#555;font-size:.72rem;letter-spacing:.1em;margin-top:20px}
+
+  .floataccent{position:absolute;font-family:'Share Tech Mono';color:var(--line);
+    font-size:.7rem;pointer-events:none;user-select:none}
+
+  /* ---------- Clickable cue on worlds ---------- */
+  .world{cursor:pointer}
+  .world .more{position:absolute;bottom:10px;right:12px;font-size:.62rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent,var(--gold));opacity:0;transition:.3s}
+  .world:hover .more{opacity:.9}
+
+  /* ---------- Modal ---------- */
+  .modal-scrim{position:fixed;inset:0;z-index:200;background:rgba(4,4,14,.82);
+    backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;
+    padding:60px 20px;overflow-y:auto}
+  .modal-scrim.open{display:flex;animation:fadein .3s ease}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .modal{position:relative;max-width:680px;width:100%;background:var(--panel);
+    border:2px solid var(--accent,var(--gold));box-shadow:0 0 60px rgba(0,0,0,.7);
+    animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+  .modal .topstrip{height:6px;background-image:repeating-linear-gradient(90deg,
+    var(--accent,var(--gold)) 0 8px, transparent 8px 16px)}
+  .modal .mbody{padding:30px 34px 36px}
+  .modal .mclose{position:absolute;top:12px;right:16px;background:none;border:none;
+    color:var(--grey);font-size:1.6rem;cursor:pointer;font-family:'Share Tech Mono';
+    line-height:1;transition:.2s;z-index:2}
+  .modal .mclose:hover{color:var(--red);transform:scale(1.15)}
+  .modal .micon{font-size:2.6rem;margin-bottom:8px}
+  .modal h3{font-family:'Cinzel',serif;font-size:1.9rem;color:var(--accent,var(--gold));margin-bottom:4px}
+  .modal .mtag{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);margin-bottom:18px}
+  .modal .mlead{color:var(--white);font-size:1rem;line-height:1.75;margin-bottom:22px}
+  .modal .mh4{font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--cyan);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+  .modal .mh4::after{content:'';flex:1;height:1px;background:var(--line)}
+  .modal .factions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .modal .fac{font-size:.76rem;padding:6px 12px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--white)}
+  .modal .foes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:22px}
+  @media(max-width:520px){.modal .foes{grid-template-columns:1fr}}
+  .modal .foe{display:flex;justify-content:space-between;align-items:center;
+    font-size:.78rem;padding:8px 12px;background:var(--panel2);border-left:3px solid var(--accent,var(--gold))}
+  .modal .foe .fn{color:var(--white)}
+  .modal .foe .fs{color:var(--grey);font-size:.68rem}
+  .modal .hazard{font-size:.86rem;color:var(--grey);font-style:italic;line-height:1.6;
+    border-left:3px solid var(--red);padding-left:14px}
+
+  /* ---------- Spell + Bestiary tables ---------- */
+  .filterbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .filt{font-family:'Share Tech Mono';font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:7px 15px;border:1px solid var(--line);background:transparent;color:var(--grey);
+    cursor:pointer;transition:.2s}
+  .filt:hover{color:var(--white);border-color:var(--grey)}
+  .filt.active{background:var(--gold);color:var(--black);border-color:var(--gold)}
+  .filt.active.cyan{background:var(--cyan);border-color:var(--cyan)}
+
+  .spell-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .spell{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--sc,var(--gold));
+    padding:15px 16px;transition:.25s}
+  .spell:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .spell .stop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .spell .snm{font-family:'Cinzel',serif;font-weight:600;color:var(--white);font-size:1rem}
+  .spell .slv{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sc,var(--gold));white-space:nowrap}
+  .spell .smeta{font-size:.68rem;color:var(--cyan);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase}
+  .spell .sdesc{font-size:.8rem;color:var(--grey);line-height:1.55}
+  .spell.hide{display:none}
+
+  .best-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .beast{background:var(--panel);border:1px solid var(--line);padding:16px;position:relative;transition:.25s}
+  .beast:hover{transform:translateY(-3px);border-color:var(--bc,var(--gold));box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .beast.hide{display:none}
+  .beast .btop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .beast .bspr{width:48px;height:48px;flex:none;display:grid;place-items:center;font-size:1.8rem;
+    background:var(--panel2);border:2px solid var(--bc,var(--gold))}
+  .beast .bnm{font-family:'Cinzel',serif;font-weight:600;color:var(--white);font-size:1rem;line-height:1.2}
+  .beast .brealm{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bc,var(--gold))}
+  .beast .bstats{display:flex;gap:14px;font-size:.74rem}
+  .beast .bstats div{color:var(--grey)}
+  .beast .bstats b{color:var(--white);font-family:'Cinzel',serif;display:block;font-size:.92rem}
+  .beast .btier{position:absolute;top:14px;right:14px;font-size:.6rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--grey)}
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<canvas id="stars"></canvas>
+<div class="grain"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><span class="gem"></span>THE DM AWAITS</a>
+    <div class="navlinks">
+      <a href="#about">The Game</a>
+      <a href="#worlds">Worlds</a>
+      <a href="#stats">Heroes</a>
+      <a href="#spells">Spells</a>
+      <a href="#bestiary">Bestiary</a>
+      <a href="#systems">Systems</a>
+      <a href="https://github.com/Dumdik/the-dm-awaits-download/releases/latest" class="dl js-download">Download</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="portal">
+      <div class="ring"></div><div class="ring"></div>
+      <div class="ring"></div><div class="ring"></div>
+      <div class="core"></div>
+    </div>
+    <div class="tag">An AI-Powered Tabletop RPG · Original IP</div>
+    <h1>THE DM <span class="a">AWAITS</span></h1>
+    <p class="sub">A living Dungeon Master sits at the heart of a complete roleplaying engine.
+      Choose one of ten worlds, gather your party, and step through the portal —
+      into a story that bends to every choice and remembers everything you do.</p>
+    <div class="cta">
+      <a href="https://github.com/Dumdik/the-dm-awaits-download/releases/latest" class="btn gold js-download">⬇ Download for Windows</a>
+      <a href="#about" class="btn">Enter the Realm</a>
+      <a href="#systems" class="btn cyan">See the Systems</a>
+    </div>
+    <div class="badge">VERSION <b>1.3.0-BETA</b> · WINDOWS · 1–4 PLAYERS · FREE</div>
+  </div>
+</header>
+
+<div class="pixstrip"></div>
+
+<!-- INTRO BAND -->
+<section class="intro-band reveal" id="about">
+  <div class="wrap">
+    <div class="eyebrow">What it is</div>
+    <p class="big">An entire tabletop RPG with an <em>AI Dungeon Master</em> as its beating heart —
+      built on wholly original rules, content, and worlds. No franchises. No borrowed systems.
+      Just a game that <em>narrates, remembers, and responds</em> to whatever you do.</p>
+  </div>
+</section>
+
+<!-- THE DM -->
+<section class="dmband reveal">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center">The Heart of the Game</div>
+    <p class="dmquote">Every moment, the DM sees the whole picture — <span class="q">your wounds, the battle,
+      the people you've met, the world you've changed</span> — and weaves it into living prose
+      that honors all that came before.</p>
+    <div class="dmattr">— The context-aware AI narrator</div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="numbers">
+      <div class="num"><div class="n">10</div><div class="l">Original Worlds</div></div>
+      <div class="num"><div class="n">41</div><div class="l">Spells, 6 Tiers</div></div>
+      <div class="num"><div class="n">40</div><div class="l">Themed Foes</div></div>
+      <div class="num"><div class="n">23</div><div class="l">Crafting Recipes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORLDS -->
+<section class="reveal" id="worlds">
+  <div class="wrap">
+    <div class="eyebrow">Ten Worlds, One Engine</div>
+    <h2 class="sec-title">Choose Your Realm</h2>
+    <p class="sec-intro">Each world brings its own factions, monsters, hazards, and atmosphere.
+      The same engine, ten utterly distinct journeys.</p>
+    <div class="worlds-grid">
+      <div class="world" data-realm="HighFantasy" style="--accent:#c9a96e"><div class="wi">⚔️</div><div class="wt">High Fantasy</div><div class="wd">Banners, steel, and old stone.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="CosmicSciFi" style="--accent:#00b4d4"><div class="wi">🛰️</div><div class="wt">Cosmic Sci-Fi</div><div class="wd">Void syndicates and AI collectives.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="GothicHorror" style="--accent:#c63c36"><div class="wi">🩸</div><div class="wt">Gothic Horror</div><div class="wd">Vampire courts and the Inquisition.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="PostCollapse" style="--accent:#8a8a60"><div class="wi">☢️</div><div class="wt">Post-Collapse</div><div class="wd">Raider clans and tech scavengers.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="Primordial" style="--accent:#39c828"><div class="wi">🌿</div><div class="wt">Primordial</div><div class="wd">Beast lords and spirit walkers.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="Clockwork" style="--accent:#c9a96e"><div class="wi">⚙️</div><div class="wt">Clockwork</div><div class="wd">Steam barons and brass automata.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="Fey" style="--accent:#7846a0"><div class="wi">🍄</div><div class="wt">Fey Courts</div><div class="wd">The Seelie, Unseelie & Wild Hunt.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="Lovecraftian" style="--accent:#39c828"><div class="wi">🐙</div><div class="wt">Cosmic Horror</div><div class="wd">The Academy and cultists of the deep.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="DivineWar" style="--accent:#f4d078"><div class="wi">⚡</div><div class="wt">Divine War</div><div class="wd">The Faithful, the Fallen, neutral gods.</div><div class="more">view realm ▸</div></div>
+      <div class="world" data-realm="Underwater" style="--accent:#00b4d4"><div class="wi">🌊</div><div class="wt">Sunken Realm</div><div class="wd">Abyssal kingdoms and coral wardens.</div><div class="more">view realm ▸</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="pixstrip"></div>
+
+<!-- STATS -->
+<section class="reveal" id="stats">
+  <div class="wrap">
+    <div class="eyebrow">Build Your Hero</div>
+    <h2 class="sec-title">The Six Attributes</h2>
+    <p class="sec-intro">Every hero is defined by six original scores — and unlike most games,
+      all six matter constantly, in and out of combat.</p>
+    <div class="stats-grid">
+      <div class="statcard" style="--accent:#c63c36"><div class="ico">⚔️</div><div><div class="sn">MGT · Might</div><div class="sd">Melee power, carrying capacity, and Athletics.</div></div></div>
+      <div class="statcard" style="--accent:#39c828"><div class="ico">🥾</div><div><div class="sn">AGI · Agility</div><div class="sd">Armor class, initiative, Stealth and Acrobatics.</div></div></div>
+      <div class="statcard" style="--accent:#c9a96e"><div class="ico">🛡️</div><div><div class="sn">END · Endurance</div><div class="sd">Maximum health and resisting poison and fatigue.</div></div></div>
+      <div class="statcard" style="--accent:#00b4d4"><div class="ico">👁️</div><div><div class="sn">INS · Insight</div><div class="sd">Healing power, Perception, and reading people.</div></div></div>
+      <div class="statcard" style="--accent:#7846a0"><div class="ico">👑</div><div><div class="sn">PRE · Presence</div><div class="sd">Persuasion, Deception, and Intimidation.</div></div></div>
+      <div class="statcard" style="--accent:#00b4d4"><div class="ico">🔮</div><div><div class="sn">ARC · Arcana</div><div class="sd">Spell power and identifying the magical.</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="pixstrip"></div>
+
+<!-- SPELLS -->
+<section class="reveal" id="spells">
+  <div class="wrap">
+    <div class="eyebrow">The Arcane Arsenal</div>
+    <h2 class="sec-title">41 Spells, Six Tiers</h2>
+    <p class="sec-intro">From a flickering cantrip to a falling star, every spell has real mechanical teeth —
+      damage, healing, revival, shields, and crowd control. Filter by tier to see how a caster grows from
+      apprentice to archmage.</p>
+    <div class="filterbar" id="spellfilter">
+      <button class="filt active" data-f="all">All</button>
+      <button class="filt" data-f="0">Cantrips</button>
+      <button class="filt" data-f="1">Level 1</button>
+      <button class="filt" data-f="2">Level 2</button>
+      <button class="filt" data-f="3">Level 3</button>
+      <button class="filt" data-f="4">Level 4</button>
+      <button class="filt" data-f="5">Level 5</button>
+    </div>
+    <div class="spell-grid" id="spellgrid">
+      <div class="spell" data-level="0" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Spark</span><span class="slv">Cantrip</span></div>
+        <div class="smeta">Evocation · 1d8 fire</div>
+        <div class="sdesc">A bolt of flame leaps from your fingertips.</div>
+      </div>
+      <div class="spell" data-level="0" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Frost Bite</span><span class="slv">Cantrip</span></div>
+        <div class="smeta">Evocation · 1d8 cold</div>
+        <div class="sdesc">Biting cold gnaws at a single foe.</div>
+      </div>
+      <div class="spell" data-level="0" data-school="Enchantment" style="--sc:#f4d078">
+        <div class="stop"><span class="snm">Mind Sliver</span><span class="slv">Cantrip</span></div>
+        <div class="smeta">Enchantment · 1d6 psychic</div>
+        <div class="sdesc">A spike of psychic pain splits the mind.</div>
+      </div>
+      <div class="spell" data-level="0" data-school="Necromancy" style="--sc:#7846a0">
+        <div class="stop"><span class="snm">Shadow Touch</span><span class="slv">Cantrip</span></div>
+        <div class="smeta">Necromancy · 1d8 necrotic</div>
+        <div class="sdesc">Withering dark energy at a touch.</div>
+      </div>
+      <div class="spell" data-level="0" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Sacred Flame</span><span class="slv">Cantrip</span></div>
+        <div class="smeta">Evocation · 1d8 radiant</div>
+        <div class="sdesc">Holy fire rains down, ignoring cover.</div>
+      </div>
+      <div class="spell" data-level="0" data-school="Conjuration" style="--sc:#39c828">
+        <div class="stop"><span class="snm">Acid Splash</span><span class="slv">Cantrip</span></div>
+        <div class="smeta">Conjuration · 1d6 acid</div>
+        <div class="sdesc">A caustic bubble bursts over the enemy.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Magic Missile</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Evocation · 3d4+3 · auto-hit</div>
+        <div class="sdesc">Three darts of force strike unerringly.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Burning Hands</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Evocation · 3d6 fire</div>
+        <div class="sdesc">A sheet of flame fans from your hands.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Witch Bolt</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Evocation · 2d8 lightning</div>
+        <div class="sdesc">An arc of lightning leaps to the target.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Necromancy" style="--sc:#7846a0">
+        <div class="stop"><span class="snm">Inflict Wounds</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Necromancy · 2d10 necrotic</div>
+        <div class="sdesc">A touch of pure decay — high risk, high damage.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Healing Word</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Evocation · heal 1d4+3</div>
+        <div class="sdesc">A word of power knits a wound from afar.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Cure Wounds</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Evocation · heal 1d8+3</div>
+        <div class="sdesc">Healing energy flows into an ally you touch.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Abjuration" style="--sc:#00b4d4">
+        <div class="stop"><span class="snm">Shield</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Abjuration · +5 AC, 1 rd</div>
+        <div class="sdesc">A barrier of force flares to block a blow.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Abjuration" style="--sc:#00b4d4">
+        <div class="stop"><span class="snm">Bless Weapon</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Abjuration · +2 hit, 3 rd</div>
+        <div class="sdesc">A weapon glows with blessed accuracy.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Thunderwave</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Evocation · 2d8 thunder</div>
+        <div class="sdesc">A wave of force booms outward.</div>
+      </div>
+      <div class="spell" data-level="2" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Scorching Ray</span><span class="slv">Level 2</span></div>
+        <div class="smeta">Evocation · 6d6 fire</div>
+        <div class="sdesc">Three rays of fire sear your enemies.</div>
+      </div>
+      <div class="spell" data-level="2" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Shatter</span><span class="slv">Level 2</span></div>
+        <div class="smeta">Evocation · 3d8 thunder · all</div>
+        <div class="sdesc">A ringing burst damages every foe.</div>
+      </div>
+      <div class="spell" data-level="2" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Ray of Frost</span><span class="slv">Level 2</span></div>
+        <div class="smeta">Evocation · 4d8 cold</div>
+        <div class="sdesc">A freezing beam slows and wounds.</div>
+      </div>
+      <div class="spell" data-level="2" data-school="Conjuration" style="--sc:#39c828">
+        <div class="stop"><span class="snm">Spirit Guardians</span><span class="slv">Level 2</span></div>
+        <div class="smeta">Conjuration · 3d8 radiant · all</div>
+        <div class="sdesc">Wheeling spirits punish all nearby foes.</div>
+      </div>
+      <div class="spell" data-level="2" data-school="Enchantment" style="--sc:#f4d078">
+        <div class="stop"><span class="snm">Hold Person</span><span class="slv">Level 2</span></div>
+        <div class="smeta">Enchantment · control, 2 rd</div>
+        <div class="sdesc">An enemy is frozen, unable to act.</div>
+      </div>
+      <div class="spell" data-level="2" data-school="Enchantment" style="--sc:#f4d078">
+        <div class="stop"><span class="snm">Hex</span><span class="slv">Level 2</span></div>
+        <div class="smeta">Enchantment · control, 2 rd</div>
+        <div class="sdesc">A curse leaves a foe incapacitated.</div>
+      </div>
+      <div class="spell" data-level="2" data-school="Abjuration" style="--sc:#00b4d4">
+        <div class="stop"><span class="snm">Lesser Restoration</span><span class="slv">Level 2</span></div>
+        <div class="smeta">Abjuration · cleanse</div>
+        <div class="sdesc">Purge poison and crippling conditions.</div>
+      </div>
+      <div class="spell" data-level="3" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Fireball</span><span class="slv">Level 3</span></div>
+        <div class="smeta">Evocation · 8d6 fire · all</div>
+        <div class="sdesc">The classic — a roaring explosion of flame.</div>
+      </div>
+      <div class="spell" data-level="3" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Lightning Bolt</span><span class="slv">Level 3</span></div>
+        <div class="smeta">Evocation · 8d6 lightning · all</div>
+        <div class="sdesc">A stroke of lightning spears through foes.</div>
+      </div>
+      <div class="spell" data-level="3" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Mass Heal</span><span class="slv">Level 3</span></div>
+        <div class="smeta">Evocation · heal 3d8+3 · all</div>
+        <div class="sdesc">Restorative light washes over the party.</div>
+      </div>
+      <div class="spell" data-level="3" data-school="Necromancy" style="--sc:#7846a0">
+        <div class="stop"><span class="snm">Revivify</span><span class="slv">Level 3</span></div>
+        <div class="smeta">Necromancy · revive</div>
+        <div class="sdesc">Snatch a fallen ally back from death.</div>
+      </div>
+      <div class="spell" data-level="3" data-school="Transmut." style="--sc:#c9a96e">
+        <div class="stop"><span class="snm">Haste</span><span class="slv">Level 3</span></div>
+        <div class="smeta">Transmut. · +3 hit/+2 AC</div>
+        <div class="sdesc">An ally moves with blinding speed.</div>
+      </div>
+      <div class="spell" data-level="4" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Ice Storm</span><span class="slv">Level 4</span></div>
+        <div class="smeta">Evocation · 10d6 cold · all</div>
+        <div class="sdesc">Hail and freezing rain hammer the field.</div>
+      </div>
+      <div class="spell" data-level="4" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Wall of Fire</span><span class="slv">Level 4</span></div>
+        <div class="smeta">Evocation · 9d6 fire · all</div>
+        <div class="sdesc">A roaring wall scorches all enemies.</div>
+      </div>
+      <div class="spell" data-level="4" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Greater Heal</span><span class="slv">Level 4</span></div>
+        <div class="smeta">Evocation · heal 5d8+5</div>
+        <div class="sdesc">A torrent of vigor pours into one ally.</div>
+      </div>
+      <div class="spell" data-level="4" data-school="Abjuration" style="--sc:#00b4d4">
+        <div class="stop"><span class="snm">Banishment</span><span class="slv">Level 4</span></div>
+        <div class="smeta">Abjuration · control, 3 rd</div>
+        <div class="sdesc">Hurl a foe into a pocket void.</div>
+      </div>
+      <div class="spell" data-level="4" data-school="Abjuration" style="--sc:#00b4d4">
+        <div class="stop"><span class="snm">Stoneskin</span><span class="slv">Level 4</span></div>
+        <div class="smeta">Abjuration · +6 AC, 3 rd</div>
+        <div class="sdesc">Flesh turns to living stone.</div>
+      </div>
+      <div class="spell" data-level="4" data-school="Transmut." style="--sc:#c9a96e">
+        <div class="stop"><span class="snm">Disintegrate</span><span class="slv">Level 4</span></div>
+        <div class="smeta">Transmut. · 10d6+4 force</div>
+        <div class="sdesc">A thin green ray unmakes a single target.</div>
+      </div>
+      <div class="spell" data-level="5" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Cone of Cold</span><span class="slv">Level 5</span></div>
+        <div class="smeta">Evocation · 12d6 cold · all</div>
+        <div class="sdesc">A blast of absolute winter.</div>
+      </div>
+      <div class="spell" data-level="5" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Flame Strike</span><span class="slv">Level 5</span></div>
+        <div class="smeta">Evocation · 11d6 radiant · all</div>
+        <div class="sdesc">A column of divine fire roars down.</div>
+      </div>
+      <div class="spell" data-level="5" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Mass Cure</span><span class="slv">Level 5</span></div>
+        <div class="smeta">Evocation · heal 5d8+5 · all</div>
+        <div class="sdesc">The whole party is restored at once.</div>
+      </div>
+      <div class="spell" data-level="5" data-school="Enchantment" style="--sc:#f4d078">
+        <div class="stop"><span class="snm">Hold Monster</span><span class="slv">Level 5</span></div>
+        <div class="smeta">Enchantment · control, 4 rd</div>
+        <div class="sdesc">Even the mighty are locked in place.</div>
+      </div>
+      <div class="spell" data-level="5" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Meteor</span><span class="slv">Level 5</span></div>
+        <div class="smeta">Evocation · 14d6+5 fire</div>
+        <div class="sdesc">A falling star annihilates one target.</div>
+      </div>
+      <div class="spell" data-level="5" data-school="Necromancy" style="--sc:#7846a0">
+        <div class="stop"><span class="snm">Mass Revivify</span><span class="slv">Level 5</span></div>
+        <div class="smeta">Necromancy · revive · all</div>
+        <div class="sdesc">Raise every fallen ally at once.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Abjuration" style="--sc:#00b4d4">
+        <div class="stop"><span class="snm">Sanctuary</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Abjuration · ward</div>
+        <div class="sdesc">Foes struggle to target the warded ally.</div>
+      </div>
+      <div class="spell" data-level="1" data-school="Evocation" style="--sc:#c63c36">
+        <div class="stop"><span class="snm">Faerie Fire</span><span class="slv">Level 1</span></div>
+        <div class="smeta">Evocation · reveal</div>
+        <div class="sdesc">Enemies glow — granting advantage to hit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pixstrip"></div>
+
+<!-- BESTIARY -->
+<section class="reveal" id="bestiary">
+  <div class="wrap">
+    <div class="eyebrow">Know Your Foes</div>
+    <h2 class="sec-title">A Bestiary of Forty</h2>
+    <p class="sec-intro">Four foes haunt each of the ten worlds — a skirmisher, a bruiser, a caster, and an
+      elite — each with its own balanced stats. The numbers below are the real, post-tuning values from the
+      game. Filter by realm to scout your next campaign.</p>
+    <div class="filterbar" id="bestfilter">
+      <button class="filt active cyan" data-f="all">All Realms</button>
+      <button class="filt cyan" data-f="HighFantasy">High Fantasy</button>
+      <button class="filt cyan" data-f="CosmicSciFi">Cosmic Sci-Fi</button>
+      <button class="filt cyan" data-f="GothicHorror">Gothic Horror</button>
+      <button class="filt cyan" data-f="PostCollapse">Post-Collapse</button>
+      <button class="filt cyan" data-f="Primordial">Primordial</button>
+      <button class="filt cyan" data-f="Clockwork">Clockwork</button>
+      <button class="filt cyan" data-f="Fey">Fey Courts</button>
+      <button class="filt cyan" data-f="Lovecraftian">Cosmic Horror</button>
+      <button class="filt cyan" data-f="DivineWar">Divine War</button>
+      <button class="filt cyan" data-f="Underwater">Sunken Realm</button>
+    </div>
+    <div class="best-grid" id="bestgrid">
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">👺</div><div><div class="bnm">Goblin Cutthroat</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>10</b></div><div>AC<b>12</b></div><div>DMG<b>1d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">🪓</div><div><div class="bnm">Bandit Brute</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>19</b></div><div>AC<b>13</b></div><div>DMG<b>1d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🧙</div><div><div class="bnm">Hedge Wizard</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>13</b></div><div>AC<b>11</b></div><div>DMG<b>2d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">👹</div><div><div class="bnm">Ogre Marauder</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>41</b></div><div>AC<b>14</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🛸</div><div><div class="bnm">Recon Drone</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>11</b></div><div>AC<b>14</b></div><div>DMG<b>1d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">🤖</div><div><div class="bnm">Security Mech</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>29</b></div><div>AC<b>16</b></div><div>DMG<b>2d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🔫</div><div><div class="bnm">Plasma Trooper</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>13</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">👾</div><div><div class="bnm">Void Stalker</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>36</b></div><div>AC<b>15</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#c63c36">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🧟</div><div><div class="bnm">Grave Ghoul</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>14</b></div><div>AC<b>12</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#c63c36">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">🧛</div><div><div class="bnm">Bloodless Thrall</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>22</b></div><div>AC<b>13</b></div><div>DMG<b>1d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#c63c36">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🧙‍♀️</div><div><div class="bnm">Cackling Hag</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>18</b></div><div>AC<b>12</b></div><div>DMG<b>2d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#c63c36">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🦇</div><div><div class="bnm">Vampire Spawn</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>38</b></div><div>AC<b>15</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#8a8a60">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🪖</div><div><div class="bnm">Scrap Raider</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>12</b></div><div>AC<b>12</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#8a8a60">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">☣️</div><div><div class="bnm">Mutant Brute</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>34</b></div><div>AC<b>13</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#8a8a60">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🏹</div><div><div class="bnm">Crossbow Scav</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>16</b></div><div>AC<b>13</b></div><div>DMG<b>1d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#8a8a60">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">⛓️</div><div><div class="bnm">Cult Enforcer</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>26</b></div><div>AC<b>14</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#39c828">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🐺</div><div><div class="bnm">Dire Wolf</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>13</b></div><div>AC<b>13</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#39c828">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">🦍</div><div><div class="bnm">Cave Brute</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>31</b></div><div>AC<b>12</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#39c828">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🗿</div><div><div class="bnm">Spear Hunter</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>12</b></div><div>DMG<b>1d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#39c828">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🦖</div><div><div class="bnm">Tyrant Saurian</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>46</b></div><div>AC<b>14</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9a96e">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🔩</div><div><div class="bnm">Clockwork Sentry</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>14</b></div><div>AC<b>15</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9a96e">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">⚙️</div><div><div class="bnm">Steam Golem</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>36</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9a96e">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🔧</div><div><div class="bnm">Rivet Sniper</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>13</b></div><div>AC<b>13</b></div><div>DMG<b>2d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9a96e">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🏗️</div><div><div class="bnm">Brass Colossus</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>48</b></div><div>AC<b>17</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#7846a0">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🧚</div><div><div class="bnm">Pixie Trickster</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>10</b></div><div>AC<b>14</b></div><div>DMG<b>1d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#7846a0">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">🌹</div><div><div class="bnm">Thorn Knight</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>24</b></div><div>AC<b>15</b></div><div>DMG<b>1d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#7846a0">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">💫</div><div><div class="bnm">Glamour Witch</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>12</b></div><div>DMG<b>2d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#7846a0">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🍂</div><div><div class="bnm">Unseelie Lord</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>40</b></div><div>AC<b>15</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#39c828">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🐟</div><div><div class="bnm">Deep One</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>16</b></div><div>AC<b>12</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#39c828">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">📿</div><div><div class="bnm">Cultist Zealot</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>18</b></div><div>AC<b>12</b></div><div>DMG<b>1d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#39c828">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🧠</div><div><div class="bnm">Mind Flayer Spawn</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>19</b></div><div>AC<b>13</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#39c828">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🌌</div><div><div class="bnm">Star-Spawn Horror</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>43</b></div><div>AC<b>15</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#f4d078">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">😇</div><div><div class="bnm">Fallen Acolyte</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>13</b></div><div>AC<b>13</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#f4d078">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">⚔️</div><div><div class="bnm">War Cleric</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>24</b></div><div>AC<b>15</b></div><div>DMG<b>2d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#f4d078">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🏹</div><div><div class="bnm">Radiant Archer</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>13</b></div><div>DMG<b>1d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#f4d078">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🔥</div><div><div class="bnm">Fallen Seraph</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>42</b></div><div>AC<b>16</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#00b4d4">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🦈</div><div><div class="bnm">Reef Stalker</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>12</b></div><div>AC<b>13</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#00b4d4">
+        <span class="btier">Bruiser</span>
+        <div class="btop"><div class="bspr">🐙</div><div><div class="bnm">Abyssal Brute</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>32</b></div><div>AC<b>14</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#00b4d4">
+        <span class="btier">Caster</span>
+        <div class="btop"><div class="bspr">🧜‍♀️</div><div><div class="bnm">Siren Caller</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>12</b></div><div>DMG<b>2d10</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#00b4d4">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🐋</div><div><div class="bnm">Leviathan Spawn</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>46</b></div><div>AC<b>15</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section class="reveal" id="systems">
+  <div class="wrap">
+    <div class="eyebrow">Three Deep Layers</div>
+    <h2 class="sec-title">The Systems</h2>
+    <p class="sec-intro">A mechanical engine as complete as any commercial RPG — wrapped in a
+      narrative layer that actually persists, and a quality-of-life layer that makes the depth a pleasure to use.</p>
+    <div class="layers">
+      <div class="layer" style="--accent:#c63c36">
+        <div class="lk">Layer I</div><h3>Mechanical</h3>
+        <ul>
+          <li><b>Real dice combat</b> — d20 vs AC, crits, initiative</li>
+          <li><b>41 spells</b> across six tiers, all with real effects</li>
+          <li><b>Skill checks & saving throws</b> on all six stats</li>
+          <li><b>10 conditions</b> that genuinely modify rolls</li>
+          <li><b>Crit & fumble tables</b> for dramatic swings</li>
+          <li><b>Leveling, gold & 23-recipe crafting</b></li>
+          <li><b>Rest, death saves & hazards</b></li>
+        </ul>
+      </div>
+      <div class="layer" style="--accent:#00b4d4">
+        <div class="lk">Layer II</div><h3>Persistence</h3>
+        <ul>
+          <li><b>NPC memory</b> — people remember you, for good or ill</li>
+          <li><b>Reactive companions</b> who speak up in character</li>
+          <li><b>Persistent world state</b> — consequences stay true</li>
+          <li><b>Faction reputation</b> — four powers per world</li>
+          <li><b>Travel & time</b> — days, rations, road encounters</li>
+          <li><b>A DM that honors</b> every thread you weave</li>
+        </ul>
+      </div>
+      <div class="layer" style="--accent:#39c828">
+        <div class="lk">Layer III</div><h3>Quality of Life</h3>
+        <ul>
+          <li><b>Autosave</b> on a timer and every milestone</li>
+          <li><b>Roll log</b> — review every die you've cast</li>
+          <li><b>Manual dice roller</b> for any ruling</li>
+          <li><b>Keyboard shortcuts & log search</b></li>
+          <li><b>Character sheet view</b> in one place</li>
+          <li><b>Recap generator</b> & in-game help</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pixstrip"></div>
+
+<!-- BETA / PROOF -->
+<section class="reveal" id="proof">
+  <div class="wrap">
+    <div class="eyebrow">Tested, Not Guessed</div>
+    <h2 class="sec-title">Balanced Against Data</h2>
+    <p class="sec-intro">Combat was validated with a simulation harness — the real game logic run
+      hundreds of times per configuration, then tuned until the numbers landed in a deliberately
+      chosen band: winnable, but tense. The casualty gradient tells the story.</p>
+    <table class="baltable">
+      <thead><tr><th>Party Strength</th><th>Win Rate</th><th>Wipes</th><th>Fights w/ a Casualty</th><th>Avg. Length</th></tr></thead>
+      <tbody>
+        <tr><td>Level 1 — Fragile</td><td>95%</td><td>5%</td><td class="hl">42%</td><td>4.9 rd</td></tr>
+        <tr><td>Level 3 — Typical</td><td>97%</td><td>3%</td><td class="hl">27%</td><td>4.9 rd</td></tr>
+        <tr><td>Level 6 — Seasoned</td><td>100%</td><td>0%</td><td class="hl">9%</td><td>4.6 rd</td></tr>
+      </tbody>
+    </table>
+    <p class="sec-intro" style="margin-top:24px;margin-bottom:0">
+      When you're weak, four in ten fights see an ally fall. By the time you're seasoned, fewer than
+      one in ten. Leveling up genuinely changes how dangerous the world feels — the signature of a
+      well-tuned curve.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fbrand">THE DM AWAITS</div>
+    <div class="fline">An AI-powered tabletop RPG — entirely original IP.</div>
+    <div class="fline">Native Windows · Solo & Multiplayer · Tabletop-simulator bridge</div>
+    <div class="ftag">“The engine is ready. The DM awaits.”</div>
+    <div class="pixstrip" style="max-width:280px;margin:0 auto"></div>
+    <div class="legal">© 2026 JUSTIN · ALL ORIGINAL IP · v1.2.0-BETA</div>
+  </div>
+</footer>
+
+<!-- REALM MODAL -->
+<div class="modal-scrim" id="realmModal" role="dialog" aria-modal="true">
+  <div class="modal" id="realmModalBox">
+    <div class="topstrip"></div>
+    <button class="mclose" id="realmClose" aria-label="Close">✕</button>
+    <div class="mbody" id="realmBody"></div>
+  </div>
+</div>
+
+<script>
+  /* ---- Starfield ---- */
+  const cv=document.getElementById('stars'),cx=cv.getContext('2d');
+  let stars=[];
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;
+    const n=Math.floor(innerWidth*innerHeight/7000);stars=[];
+    const cols=['#ecebdc','#c9a96e','#00b4d4','#7846a0','#f4d078'];
+    for(let i=0;i<n;i++)stars.push({x:Math.random()*cv.width,y:Math.random()*cv.height,
+      s:Math.random()<.85?1:2,c:cols[Math.floor(Math.random()*cols.length)],
+      tw:Math.random()*Math.PI*2,sp:.6+Math.random()*1.6});}
+  resize();addEventListener('resize',resize);
+  function draw(t){cx.clearRect(0,0,cv.width,cv.height);
+    for(const s of stars){const a=.35+.65*Math.abs(Math.sin(s.tw+t/1000*s.sp));
+      cx.globalAlpha=a;cx.fillStyle=s.c;cx.fillRect(s.x,s.y,s.s,s.s);}
+    cx.globalAlpha=1;requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);
+
+  /* ---- Reveal on scroll ---- */
+  const reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){
+      e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    reveals.forEach(el=>io.observe(el));
+    /* failsafe: if anything is still hidden after 3s (e.g. observer quirk), reveal it */
+    setTimeout(()=>reveals.forEach(el=>el.classList.add('in')),3000);
+  } else {
+    reveals.forEach(el=>el.classList.add('in'));
+  }
+
+  /* ---- Subtle parallax on portal ---- */
+  const portal=document.querySelector('.portal');
+  addEventListener('mousemove',e=>{const dx=(e.clientX/innerWidth-.5),dy=(e.clientY/innerHeight-.5);
+    if(portal)portal.style.transform=`translate(${dx*18}px,${dy*18}px)`;});
+
+  /* ---- Realm data ---- */
+  const REALMS = {
+  "HighFantasy": {
+    "icon": "⚔️",
+    "name": "High Fantasy",
+    "sub": "Banners, steel, and old stone",
+    "color": "#c9a96e",
+    "lore": "A realm of warring kingdoms, ancient ruins, and magic woven into the bones of the world. Knights ride for crown and honor while wizards bargain with powers older than any throne. Adventure waits down every road — in a dragon's hoard, a cursed barony, or a tavern rumor that turns out to be true.",
+    "factions": [
+      "The Iron Crown",
+      "The Arcane Conclave",
+      "The Thieves' Court",
+      "The Druid Circle"
+    ],
+    "foes": [
+      {
+        "n": "Goblin Cutthroat",
+        "s": "HP 10 · AC 12 · 1d10"
+      },
+      {
+        "n": "Bandit Brute",
+        "s": "HP 19 · AC 13 · 1d16"
+      },
+      {
+        "n": "Hedge Wizard",
+        "s": "HP 13 · AC 11 · 2d10"
+      },
+      {
+        "n": "Ogre Marauder",
+        "s": "HP 41 · AC 14 · 2d13"
+      }
+    ],
+    "hazards": [
+      "A crumbling bridge gives way over a chasm",
+      "Wild magic surges, warping every spell cast"
+    ]
+  },
+  "CosmicSciFi": {
+    "icon": "🛰️",
+    "name": "Cosmic Sci-Fi",
+    "sub": "Void syndicates and AI collectives",
+    "color": "#00b4d4",
+    "lore": "Humanity scattered among the stars, where corporate fleets and rogue AI minds vie for control of jump-gates and dead alien worlds. Plasma and code are the new sword and spell. Out here, the void doesn't care about your oxygen timer.",
+    "factions": [
+      "The Stellar Hegemony",
+      "The Free Traders",
+      "The Machine Collective",
+      "The Salvager Guilds"
+    ],
+    "foes": [
+      {
+        "n": "Recon Drone",
+        "s": "HP 11 · AC 14 · 1d10"
+      },
+      {
+        "n": "Security Mech",
+        "s": "HP 29 · AC 16 · 2d10"
+      },
+      {
+        "n": "Plasma Trooper",
+        "s": "HP 17 · AC 13 · 2d13"
+      },
+      {
+        "n": "Void Stalker",
+        "s": "HP 36 · AC 15 · 2d16"
+      }
+    ],
+    "hazards": [
+      "A hull breach vents atmosphere into space",
+      "Radiation flares from a dying star"
+    ]
+  },
+  "GothicHorror": {
+    "icon": "🩸",
+    "name": "Gothic Horror",
+    "sub": "Vampire courts and the Inquisition",
+    "color": "#c63c36",
+    "lore": "Fog-drowned villages, candlelit cathedrals, and noble houses that have not aged in three hundred years. Faith and dread war in every heart. To survive the night is a victory; to keep your soul is a triumph.",
+    "factions": [
+      "The Crimson Court",
+      "The Holy Inquisition",
+      "The Cult of Dust",
+      "The Lantern Watch"
+    ],
+    "foes": [
+      {
+        "n": "Grave Ghoul",
+        "s": "HP 14 · AC 12 · 1d13"
+      },
+      {
+        "n": "Bloodless Thrall",
+        "s": "HP 22 · AC 13 · 1d16"
+      },
+      {
+        "n": "Cackling Hag",
+        "s": "HP 18 · AC 12 · 2d10"
+      },
+      {
+        "n": "Vampire Spawn",
+        "s": "HP 38 · AC 15 · 2d13"
+      }
+    ],
+    "hazards": [
+      "Choking grave-fog rolls in, blinding all",
+      "Hallowed ground burns the unclean"
+    ]
+  },
+  "PostCollapse": {
+    "icon": "☢️",
+    "name": "Post-Collapse",
+    "sub": "Raider clans and tech scavengers",
+    "color": "#8a8a60",
+    "lore": "The old world ended in fire and rust. Now survivors pick through the ruins for clean water, working tech, and a reason to keep going. Trust is the rarest resource of all.",
+    "factions": [
+      "The Vault Authority",
+      "The Raider Confederacy",
+      "The Scrap Engineers",
+      "The Green Cult"
+    ],
+    "foes": [
+      {
+        "n": "Scrap Raider",
+        "s": "HP 12 · AC 12 · 1d13"
+      },
+      {
+        "n": "Mutant Brute",
+        "s": "HP 34 · AC 13 · 2d13"
+      },
+      {
+        "n": "Crossbow Scav",
+        "s": "HP 16 · AC 13 · 1d16"
+      },
+      {
+        "n": "Cult Enforcer",
+        "s": "HP 26 · AC 14 · 2d13"
+      }
+    ],
+    "hazards": [
+      "A toxic dust storm sweeps the wastes",
+      "Unstable rubble collapses underfoot"
+    ]
+  },
+  "Primordial": {
+    "icon": "🌿",
+    "name": "Primordial",
+    "sub": "Beast lords and spirit walkers",
+    "color": "#39c828",
+    "lore": "Before kingdoms, before writing — a world of titanic beasts, primal spirits, and tribes who survive by tooth, totem, and cunning. The land itself is alive, and it is hungry.",
+    "factions": [
+      "The Beast Lords",
+      "The Spirit Walkers",
+      "The Flame Keepers",
+      "The Bone Singers"
+    ],
+    "foes": [
+      {
+        "n": "Dire Wolf",
+        "s": "HP 13 · AC 13 · 1d13"
+      },
+      {
+        "n": "Cave Brute",
+        "s": "HP 31 · AC 12 · 2d13"
+      },
+      {
+        "n": "Spear Hunter",
+        "s": "HP 17 · AC 12 · 1d16"
+      },
+      {
+        "n": "Tyrant Saurian",
+        "s": "HP 46 · AC 14 · 2d16"
+      }
+    ],
+    "hazards": [
+      "A stampede thunders across the plain",
+      "The ground splits as a tar pit opens"
+    ]
+  },
+  "Clockwork": {
+    "icon": "⚙️",
+    "name": "Clockwork",
+    "sub": "Steam barons and brass automata",
+    "color": "#c9a96e",
+    "lore": "A age of pistons and pressure, where brass automata march for industrial barons and inventors trade in forbidden schematics. Progress has a body count, and the gears never stop turning.",
+    "factions": [
+      "The Foundry Barons",
+      "The Tinkers' Union",
+      "The Automaton Order",
+      "The Soot Rebels"
+    ],
+    "foes": [
+      {
+        "n": "Clockwork Sentry",
+        "s": "HP 14 · AC 15 · 1d13"
+      },
+      {
+        "n": "Steam Golem",
+        "s": "HP 36 · AC 16 · 2d13"
+      },
+      {
+        "n": "Rivet Sniper",
+        "s": "HP 13 · AC 13 · 2d10"
+      },
+      {
+        "n": "Brass Colossus",
+        "s": "HP 48 · AC 17 · 2d16"
+      }
+    ],
+    "hazards": [
+      "A steam pipe ruptures, scalding the air",
+      "Grinding gears threaten to crush the unwary"
+    ]
+  },
+  "Fey": {
+    "icon": "🍄",
+    "name": "Fey Courts",
+    "sub": "The Seelie, Unseelie & Wild Hunt",
+    "color": "#7846a0",
+    "lore": "A realm of impossible beauty and crueler bargains, where the light falls wrong and a promise is a chain. The Courts dance while the Wild Hunt rides, and mortals are merely the most amusing toys.",
+    "factions": [
+      "The Seelie Court",
+      "The Unseelie Court",
+      "The Wild Hunt",
+      "The Hedge Wardens"
+    ],
+    "foes": [
+      {
+        "n": "Pixie Trickster",
+        "s": "HP 10 · AC 14 · 1d10"
+      },
+      {
+        "n": "Thorn Knight",
+        "s": "HP 24 · AC 15 · 1d16"
+      },
+      {
+        "n": "Glamour Witch",
+        "s": "HP 17 · AC 12 · 2d10"
+      },
+      {
+        "n": "Unseelie Lord",
+        "s": "HP 40 · AC 15 · 2d13"
+      }
+    ],
+    "hazards": [
+      "Glamour twists the path into a maze",
+      "A fairy ring snares those who step wrong"
+    ]
+  },
+  "Lovecraftian": {
+    "icon": "🐙",
+    "name": "Cosmic Horror",
+    "sub": "The Academy and cultists of the deep",
+    "color": "#39c828",
+    "lore": "Knowledge is a wound that never closes. Scholars peer too far past the veil and cults whisper to things that should not be named. Sanity is a currency, and you are always spending it.",
+    "factions": [
+      "The Miskatonic Academy",
+      "The Deep Cult",
+      "The Silver Twilight",
+      "The Dreamers"
+    ],
+    "foes": [
+      {
+        "n": "Deep One",
+        "s": "HP 16 · AC 12 · 1d13"
+      },
+      {
+        "n": "Cultist Zealot",
+        "s": "HP 18 · AC 12 · 1d16"
+      },
+      {
+        "n": "Mind Flayer Spawn",
+        "s": "HP 19 · AC 13 · 2d13"
+      },
+      {
+        "n": "Star-Spawn Horror",
+        "s": "HP 43 · AC 15 · 2d16"
+      }
+    ],
+    "hazards": [
+      "Non-Euclidean geometry warps the room",
+      "A maddening whisper claws at the mind"
+    ]
+  },
+  "DivineWar": {
+    "icon": "⚡",
+    "name": "Divine War",
+    "sub": "The Faithful, the Fallen, neutral gods",
+    "color": "#f4d078",
+    "lore": "The gods have gone to war, and mortals are both soldiers and spoils. Radiant legions clash with the Fallen across a scarred heaven and earth. To choose a side is to stake your eternal soul.",
+    "factions": [
+      "The Faithful Legions",
+      "The Fallen Host",
+      "The Neutral Pantheon",
+      "The Oathbound"
+    ],
+    "foes": [
+      {
+        "n": "Fallen Acolyte",
+        "s": "HP 13 · AC 13 · 1d13"
+      },
+      {
+        "n": "War Cleric",
+        "s": "HP 24 · AC 15 · 2d10"
+      },
+      {
+        "n": "Radiant Archer",
+        "s": "HP 17 · AC 13 · 1d16"
+      },
+      {
+        "n": "Fallen Seraph",
+        "s": "HP 42 · AC 16 · 2d16"
+      }
+    ],
+    "hazards": [
+      "A pillar of divine fire falls from the sky",
+      "Hallowed and profane ground clash violently"
+    ]
+  },
+  "Underwater": {
+    "icon": "🌊",
+    "name": "Sunken Realm",
+    "sub": "Abyssal kingdoms and coral wardens",
+    "color": "#00b4d4",
+    "lore": "Beneath the waves lie kingdoms older than any on land — coral spires, abyssal trenches, and pressure that crushes the unworthy. The deep keeps its secrets, and its monsters.",
+    "factions": [
+      "The Coral Throne",
+      "The Abyssal Court",
+      "The Tide Wardens",
+      "The Pearl Divers"
+    ],
+    "foes": [
+      {
+        "n": "Reef Stalker",
+        "s": "HP 12 · AC 13 · 1d13"
+      },
+      {
+        "n": "Abyssal Brute",
+        "s": "HP 32 · AC 14 · 2d13"
+      },
+      {
+        "n": "Siren Caller",
+        "s": "HP 17 · AC 12 · 2d10"
+      },
+      {
+        "n": "Leviathan Spawn",
+        "s": "HP 46 · AC 15 · 2d16"
+      }
+    ],
+    "hazards": [
+      "A crushing pressure change wracks the body",
+      "A swirling current drags toward the dark"
+    ]
+  }
+};
+
+  /* ---- Realm modal ---- */
+  const rmScrim=document.getElementById('realmModal');
+  const rmBody=document.getElementById('realmBody');
+  const rmBox=document.getElementById('realmModalBox');
+  function openRealm(key){
+    const r=REALMS[key]; if(!r) return;
+    rmBox.style.setProperty('--accent',r.color);
+    const facs=r.factions.map(f=>`<span class="fac">${f}</span>`).join('');
+    const foes=r.foes.map(f=>`<div class="foe"><span class="fn">${f.n}</span><span class="fs">${f.s}</span></div>`).join('');
+    const haz=r.hazards.map(h=>`<div class="hazard">${h}</div>`).join('<div style="height:8px"></div>');
+    rmBody.innerHTML=`
+      <div class="micon">${r.icon}</div>
+      <h3>${r.name}</h3>
+      <div class="mtag">${r.sub}</div>
+      <p class="mlead">${r.lore}</p>
+      <div class="mh4">Factions</div>
+      <div class="factions">${facs}</div>
+      <div class="mh4">Native Foes</div>
+      <div class="foes">${foes}</div>
+      <div class="mh4">Hazards</div>
+      ${haz}`;
+    rmScrim.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeRealm(){rmScrim.classList.remove('open');document.body.style.overflow='';}
+  document.querySelectorAll('.world').forEach(w=>{
+    w.addEventListener('click',()=>openRealm(w.dataset.realm));
+  });
+  document.getElementById('realmClose').addEventListener('click',closeRealm);
+  rmScrim.addEventListener('click',e=>{if(e.target===rmScrim)closeRealm();});
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeRealm();});
+
+  /* ---- Filters (spells + bestiary) ---- */
+  function wireFilter(barId, gridSel, attr){
+    const bar=document.getElementById(barId); if(!bar) return;
+    bar.addEventListener('click',e=>{
+      const btn=e.target.closest('.filt'); if(!btn) return;
+      bar.querySelectorAll('.filt').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f=btn.dataset.f;
+      document.querySelectorAll(gridSel).forEach(card=>{
+        const match = f==='all' || card.dataset[attr]===f;
+        card.classList.toggle('hide',!match);
+      });
+    });
+  }
+  wireFilter('spellfilter','#spellgrid .spell','level');
+  wireFilter('bestfilter','#bestgrid .beast','realm');
+
+  /* ---- DOWNLOAD LINK (single source of truth) -------------------------
+     Points every Download button at the latest Windows installer.
+     To update for a new release:
+       1. On GitHub: Releases → Draft a new release → tag e.g. v1.3.0-beta
+       2. Upload dist/TheDMAwaits-Beta-Setup-<version>-beta.exe as an asset
+       3. Set DOWNLOAD_URL below to that asset's direct link
+          (right-click the .exe on the release page → Copy link address).
+     The no-JS fallback hrefs
+     in the markup point at the Releases page so the buttons still work
+     even if this script doesn't run. */
+  var DOWNLOAD_URL = "https://github.com/Dumdik/the-dm-awaits-download/releases/download/v1.3.0-beta/TheDMAwaits-Beta-Setup-1.3.0-beta.exe";
+  document.querySelectorAll('a.js-download').forEach(function(a){ a.href = DOWNLOAD_URL; });
+</script>
+</body>
+</html>
