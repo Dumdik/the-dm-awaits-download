@@ -310,7 +310,7 @@
       <a href="#about" class="btn">Enter the Realm</a>
       <a href="#systems" class="btn cyan">See the Systems</a>
     </div>
-    <div class="badge">VERSION <b>1.5.2-BETA</b> · WINDOWS · 1–4 PLAYERS · FREE</div>
+    <div class="badge">VERSION <b>1.5.3-BETA</b> · WINDOWS · 1–4 PLAYERS · FREE</div>
   </div>
 </header>
 
@@ -627,10 +627,11 @@
 <section class="reveal" id="bestiary">
   <div class="wrap">
     <div class="eyebrow">Know Your Foes</div>
-    <h2 class="sec-title">A Bestiary of Forty</h2>
-    <p class="sec-intro">Four foes haunt each of the ten worlds — a skirmisher, a bruiser, a caster, and an
-      elite — each with its own balanced stats. The numbers below are the real, post-tuning values from the
-      game. Filter by realm to scout your next campaign.</p>
+    <h2 class="sec-title">A Bestiary of a Hundred</h2>
+    <p class="sec-intro">Ten foes haunt each of the ten worlds, sorted into tiers that mean something — minions that chip,
+      skirmishers, brutes, elites, and two world bosses apiece. Health is rolled within the band shown, so no
+      two goblins are identical. These are the real values, generated straight from the game. Filter by realm
+      to scout your next campaign.</p>
     <div class="filterbar" id="bestfilter">
       <button class="filt active cyan" data-f="all">All Realms</button>
       <button class="filt cyan" data-f="HighFantasy">High Fantasy</button>
@@ -646,204 +647,504 @@
     </div>
     <div class="best-grid" id="bestgrid">
       <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
-        <span class="btier">Skirmisher</span>
+        <span class="btier">Minion</span>
         <div class="btop"><div class="bspr">👺</div><div><div class="bnm">Goblin Cutthroat</div><div class="brealm">High Fantasy</div></div></div>
-        <div class="bstats"><div>HP<b>10</b></div><div>AC<b>12</b></div><div>DMG<b>1d10</b></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
       <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
-        <span class="btier">Bruiser</span>
-        <div class="btop"><div class="bspr">🪓</div><div><div class="bnm">Bandit Brute</div><div class="brealm">High Fantasy</div></div></div>
-        <div class="bstats"><div>HP<b>19</b></div><div>AC<b>13</b></div><div>DMG<b>1d16</b></div></div>
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🦎</div><div><div class="bnm">Kobold Skulker</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
       <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
-        <span class="btier">Caster</span>
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🐎</div><div><div class="bnm">Bandit Outrider</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">Skirmisher</span>
         <div class="btop"><div class="bspr">🧙</div><div><div class="bnm">Hedge Wizard</div><div class="brealm">High Fantasy</div></div></div>
-        <div class="bstats"><div>HP<b>13</b></div><div>AC<b>11</b></div><div>DMG<b>2d10</b></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">👹</div><div><div class="bnm">Ogre Marauder</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🧌</div><div><div class="bnm">Troll Reaver</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
       </div>
       <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
         <span class="btier">Elite</span>
-        <div class="btop"><div class="bspr">👹</div><div><div class="bnm">Ogre Marauder</div><div class="brealm">High Fantasy</div></div></div>
-        <div class="bstats"><div>HP<b>41</b></div><div>AC<b>14</b></div><div>DMG<b>2d13</b></div></div>
+        <div class="btop"><div class="bspr">🛡️</div><div><div class="bnm">Black Knight</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🐉</div><div><div class="bnm">Wyvern</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">👑</div><div><div class="bnm">The Auric Tyrant</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="HighFantasy" style="--bc:#c9a96e">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🐲</div><div><div class="bnm">Ashmaw the Elder</div><div class="brealm">High Fantasy</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
       </div>
       <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
-        <span class="btier">Skirmisher</span>
+        <span class="btier">Minion</span>
         <div class="btop"><div class="bspr">🛸</div><div><div class="bnm">Recon Drone</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
-        <div class="bstats"><div>HP<b>11</b></div><div>AC<b>14</b></div><div>DMG<b>1d10</b></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
       <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
-        <span class="btier">Bruiser</span>
-        <div class="btop"><div class="bspr">🤖</div><div><div class="bnm">Security Mech</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
-        <div class="bstats"><div>HP<b>29</b></div><div>AC<b>16</b></div><div>DMG<b>2d10</b></div></div>
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🤖</div><div><div class="bnm">Scrap Servitor</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
       <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
-        <span class="btier">Caster</span>
+        <span class="btier">Skirmisher</span>
         <div class="btop"><div class="bspr">🔫</div><div><div class="bnm">Plasma Trooper</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
-        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>13</b></div><div>DMG<b>2d13</b></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🧠</div><div><div class="bnm">Psi-Operative</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">⚙️</div><div><div class="bnm">Security Mech</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🦿</div><div><div class="bnm">Siege Walker</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
       </div>
       <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
         <span class="btier">Elite</span>
-        <div class="btop"><div class="bspr">👾</div><div><div class="bnm">Void Stalker</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
-        <div class="bstats"><div>HP<b>36</b></div><div>AC<b>15</b></div><div>DMG<b>2d16</b></div></div>
+        <div class="btop"><div class="bspr">🌑</div><div><div class="bnm">Void Stalker</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
       </div>
-      <div class="beast" data-realm="GothicHorror" style="--bc:#c63c36">
-        <span class="btier">Skirmisher</span>
-        <div class="btop"><div class="bspr">🧟</div><div><div class="bnm">Grave Ghoul</div><div class="brealm">Gothic Horror</div></div></div>
-        <div class="bstats"><div>HP<b>14</b></div><div>AC<b>12</b></div><div>DMG<b>1d13</b></div></div>
-      </div>
-      <div class="beast" data-realm="GothicHorror" style="--bc:#c63c36">
-        <span class="btier">Bruiser</span>
-        <div class="btop"><div class="bspr">🧛</div><div><div class="bnm">Bloodless Thrall</div><div class="brealm">Gothic Horror</div></div></div>
-        <div class="bstats"><div>HP<b>22</b></div><div>AC<b>13</b></div><div>DMG<b>1d16</b></div></div>
-      </div>
-      <div class="beast" data-realm="GothicHorror" style="--bc:#c63c36">
-        <span class="btier">Caster</span>
-        <div class="btop"><div class="bspr">🧙‍♀️</div><div><div class="bnm">Cackling Hag</div><div class="brealm">Gothic Horror</div></div></div>
-        <div class="bstats"><div>HP<b>18</b></div><div>AC<b>12</b></div><div>DMG<b>2d10</b></div></div>
-      </div>
-      <div class="beast" data-realm="GothicHorror" style="--bc:#c63c36">
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
         <span class="btier">Elite</span>
-        <div class="btop"><div class="bspr">🦇</div><div><div class="bnm">Vampire Spawn</div><div class="brealm">Gothic Horror</div></div></div>
-        <div class="bstats"><div>HP<b>38</b></div><div>AC<b>15</b></div><div>DMG<b>2d13</b></div></div>
+        <div class="btop"><div class="bspr">💥</div><div><div class="bnm">Hull Breacher</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
       </div>
-      <div class="beast" data-realm="PostCollapse" style="--bc:#8a8a60">
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🛰️</div><div><div class="bnm">ARCHON, Awake</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="CosmicSciFi" style="--bc:#00b4d4">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">📡</div><div><div class="bnm">The Drifting Choir</div><div class="brealm">Cosmic Sci-Fi</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🧟</div><div><div class="bnm">Grave Ghoul</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🐀</div><div><div class="bnm">Carrion Rat Swarm</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
         <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🩸</div><div><div class="bnm">Bloodless Thrall</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🧙‍♀️</div><div><div class="bnm">Cackling Hag</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🪡</div><div><div class="bnm">Flesh Golem</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🔔</div><div><div class="bnm">Bell-Tower Brute</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🧛</div><div><div class="bnm">Vampire Spawn</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🐺</div><div><div class="bnm">Moonlit Lycan</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🌹</div><div><div class="bnm">The Pale Countess</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="GothicHorror" style="--bc:#8e6bb0">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🕳️</div><div><div class="bnm">The Thing In The Well</div><div class="brealm">Gothic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">Minion</span>
         <div class="btop"><div class="bspr">🪖</div><div><div class="bnm">Scrap Raider</div><div class="brealm">Post-Collapse</div></div></div>
-        <div class="bstats"><div>HP<b>12</b></div><div>AC<b>12</b></div><div>DMG<b>1d13</b></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
-      <div class="beast" data-realm="PostCollapse" style="--bc:#8a8a60">
-        <span class="btier">Bruiser</span>
-        <div class="btop"><div class="bspr">☣️</div><div><div class="bnm">Mutant Brute</div><div class="brealm">Post-Collapse</div></div></div>
-        <div class="bstats"><div>HP<b>34</b></div><div>AC<b>13</b></div><div>DMG<b>2d13</b></div></div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🦴</div><div><div class="bnm">Feral Scavenger</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
-      <div class="beast" data-realm="PostCollapse" style="--bc:#8a8a60">
-        <span class="btier">Caster</span>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">Skirmisher</span>
         <div class="btop"><div class="bspr">🏹</div><div><div class="bnm">Crossbow Scav</div><div class="brealm">Post-Collapse</div></div></div>
-        <div class="bstats"><div>HP<b>16</b></div><div>AC<b>13</b></div><div>DMG<b>1d16</b></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
       </div>
-      <div class="beast" data-realm="PostCollapse" style="--bc:#8a8a60">
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">☢️</div><div><div class="bnm">Rad-Preacher</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">💪</div><div><div class="bnm">Mutant Brute</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🚛</div><div><div class="bnm">Armoured Wrecker</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
         <span class="btier">Elite</span>
         <div class="btop"><div class="bspr">⛓️</div><div><div class="bnm">Cult Enforcer</div><div class="brealm">Post-Collapse</div></div></div>
-        <div class="bstats"><div>HP<b>26</b></div><div>AC<b>14</b></div><div>DMG<b>2d13</b></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
       </div>
-      <div class="beast" data-realm="Primordial" style="--bc:#39c828">
-        <span class="btier">Skirmisher</span>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🏴</div><div><div class="bnm">Convoy Warlord</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">📿</div><div><div class="bnm">The Rust Prophet</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="PostCollapse" style="--bc:#c96a3c">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">☣️</div><div><div class="bnm">Hollow King</div><div class="brealm">Post-Collapse</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">Minion</span>
         <div class="btop"><div class="bspr">🐺</div><div><div class="bnm">Dire Wolf</div><div class="brealm">Primordial</div></div></div>
-        <div class="bstats"><div>HP<b>13</b></div><div>AC<b>13</b></div><div>DMG<b>1d13</b></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
-      <div class="beast" data-realm="Primordial" style="--bc:#39c828">
-        <span class="btier">Bruiser</span>
-        <div class="btop"><div class="bspr">🦍</div><div><div class="bnm">Cave Brute</div><div class="brealm">Primordial</div></div></div>
-        <div class="bstats"><div>HP<b>31</b></div><div>AC<b>12</b></div><div>DMG<b>2d13</b></div></div>
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🐸</div><div><div class="bnm">Bog Lurker</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
-      <div class="beast" data-realm="Primordial" style="--bc:#39c828">
-        <span class="btier">Caster</span>
-        <div class="btop"><div class="bspr">🗿</div><div><div class="bnm">Spear Hunter</div><div class="brealm">Primordial</div></div></div>
-        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>12</b></div><div>DMG<b>1d16</b></div></div>
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🪃</div><div><div class="bnm">Spear Hunter</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
       </div>
-      <div class="beast" data-realm="Primordial" style="--bc:#39c828">
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">💀</div><div><div class="bnm">Bone Shaman</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🪨</div><div><div class="bnm">Cave Brute</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🦣</div><div><div class="bnm">Mammoth Bull</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
         <span class="btier">Elite</span>
         <div class="btop"><div class="bspr">🦖</div><div><div class="bnm">Tyrant Saurian</div><div class="brealm">Primordial</div></div></div>
-        <div class="bstats"><div>HP<b>46</b></div><div>AC<b>14</b></div><div>DMG<b>2d16</b></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
       </div>
-      <div class="beast" data-realm="Clockwork" style="--bc:#c9a96e">
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🗿</div><div><div class="bnm">Stone Titanling</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🌋</div><div><div class="bnm">The First Hunger</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Primordial" style="--bc:#6fae5a">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">☄️</div><div><div class="bnm">Skyfall Behemoth</div><div class="brealm">Primordial</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">⏱️</div><div><div class="bnm">Clockwork Sentry</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🔩</div><div><div class="bnm">Cog Scuttler</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
         <span class="btier">Skirmisher</span>
-        <div class="btop"><div class="bspr">🔩</div><div><div class="bnm">Clockwork Sentry</div><div class="brealm">Clockwork</div></div></div>
-        <div class="bstats"><div>HP<b>14</b></div><div>AC<b>15</b></div><div>DMG<b>1d13</b></div></div>
-      </div>
-      <div class="beast" data-realm="Clockwork" style="--bc:#c9a96e">
-        <span class="btier">Bruiser</span>
-        <div class="btop"><div class="bspr">⚙️</div><div><div class="bnm">Steam Golem</div><div class="brealm">Clockwork</div></div></div>
-        <div class="bstats"><div>HP<b>36</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
-      </div>
-      <div class="beast" data-realm="Clockwork" style="--bc:#c9a96e">
-        <span class="btier">Caster</span>
         <div class="btop"><div class="bspr">🔧</div><div><div class="bnm">Rivet Sniper</div><div class="brealm">Clockwork</div></div></div>
-        <div class="bstats"><div>HP<b>13</b></div><div>AC<b>13</b></div><div>DMG<b>2d10</b></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
       </div>
-      <div class="beast" data-realm="Clockwork" style="--bc:#c9a96e">
-        <span class="btier">Elite</span>
-        <div class="btop"><div class="bspr">🏗️</div><div><div class="bnm">Brass Colossus</div><div class="brealm">Clockwork</div></div></div>
-        <div class="bstats"><div>HP<b>48</b></div><div>AC<b>17</b></div><div>DMG<b>2d16</b></div></div>
-      </div>
-      <div class="beast" data-realm="Fey" style="--bc:#7846a0">
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
         <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">⚗️</div><div><div class="bnm">Aether Technician</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🚂</div><div><div class="bnm">Steam Golem</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🛠️</div><div><div class="bnm">Piston Enforcer</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🗼</div><div><div class="bnm">Brass Colossus</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">📜</div><div><div class="bnm">Guild Inquisitor</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🕰️</div><div><div class="bnm">The Grand Escapement</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Clockwork" style="--bc:#c9963c">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">⚡</div><div><div class="bnm">Engine Nine</div><div class="brealm">Clockwork</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">Minion</span>
         <div class="btop"><div class="bspr">🧚</div><div><div class="bnm">Pixie Trickster</div><div class="brealm">Fey Courts</div></div></div>
-        <div class="bstats"><div>HP<b>10</b></div><div>AC<b>14</b></div><div>DMG<b>1d10</b></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
-      <div class="beast" data-realm="Fey" style="--bc:#7846a0">
-        <span class="btier">Bruiser</span>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🌿</div><div><div class="bnm">Bramble Sprite</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">Skirmisher</span>
         <div class="btop"><div class="bspr">🌹</div><div><div class="bnm">Thorn Knight</div><div class="brealm">Fey Courts</div></div></div>
-        <div class="bstats"><div>HP<b>24</b></div><div>AC<b>15</b></div><div>DMG<b>1d16</b></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
       </div>
-      <div class="beast" data-realm="Fey" style="--bc:#7846a0">
-        <span class="btier">Caster</span>
-        <div class="btop"><div class="bspr">💫</div><div><div class="bnm">Glamour Witch</div><div class="brealm">Fey Courts</div></div></div>
-        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>12</b></div><div>DMG<b>2d10</b></div></div>
-      </div>
-      <div class="beast" data-realm="Fey" style="--bc:#7846a0">
-        <span class="btier">Elite</span>
-        <div class="btop"><div class="bspr">🍂</div><div><div class="bnm">Unseelie Lord</div><div class="brealm">Fey Courts</div></div></div>
-        <div class="bstats"><div>HP<b>40</b></div><div>AC<b>15</b></div><div>DMG<b>2d13</b></div></div>
-      </div>
-      <div class="beast" data-realm="Lovecraftian" style="--bc:#39c828">
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
         <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🔮</div><div><div class="bnm">Glamour Witch</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🌳</div><div><div class="bnm">Oak Warden</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">❄️</div><div><div class="bnm">Frost Troll</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🌘</div><div><div class="bnm">Unseelie Lord</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🦌</div><div><div class="bnm">Hollow Stag</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">👸</div><div><div class="bnm">The Winter Queen</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Fey" style="--bc:#d76fa8">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🚶</div><div><div class="bnm">The Long Wanderer</div><div class="brealm">Fey Courts</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">Minion</span>
         <div class="btop"><div class="bspr">🐟</div><div><div class="bnm">Deep One</div><div class="brealm">Cosmic Horror</div></div></div>
-        <div class="bstats"><div>HP<b>16</b></div><div>AC<b>12</b></div><div>DMG<b>1d13</b></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
-      <div class="beast" data-realm="Lovecraftian" style="--bc:#39c828">
-        <span class="btier">Bruiser</span>
-        <div class="btop"><div class="bspr">📿</div><div><div class="bnm">Cultist Zealot</div><div class="brealm">Cosmic Horror</div></div></div>
-        <div class="bstats"><div>HP<b>18</b></div><div>AC<b>12</b></div><div>DMG<b>1d16</b></div></div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🕯️</div><div><div class="bnm">Twitching Acolyte</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
-      <div class="beast" data-realm="Lovecraftian" style="--bc:#39c828">
-        <span class="btier">Caster</span>
-        <div class="btop"><div class="bspr">🧠</div><div><div class="bnm">Mind Flayer Spawn</div><div class="brealm">Cosmic Horror</div></div></div>
-        <div class="bstats"><div>HP<b>19</b></div><div>AC<b>13</b></div><div>DMG<b>2d13</b></div></div>
-      </div>
-      <div class="beast" data-realm="Lovecraftian" style="--bc:#39c828">
-        <span class="btier">Elite</span>
-        <div class="btop"><div class="bspr">🌌</div><div><div class="bnm">Star-Spawn Horror</div><div class="brealm">Cosmic Horror</div></div></div>
-        <div class="bstats"><div>HP<b>43</b></div><div>AC<b>15</b></div><div>DMG<b>2d16</b></div></div>
-      </div>
-      <div class="beast" data-realm="DivineWar" style="--bc:#f4d078">
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
         <span class="btier">Skirmisher</span>
-        <div class="btop"><div class="bspr">😇</div><div><div class="bnm">Fallen Acolyte</div><div class="brealm">Divine War</div></div></div>
-        <div class="bstats"><div>HP<b>13</b></div><div>AC<b>13</b></div><div>DMG<b>1d13</b></div></div>
+        <div class="btop"><div class="bspr">🗡️</div><div><div class="bnm">Cultist Zealot</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
       </div>
-      <div class="beast" data-realm="DivineWar" style="--bc:#f4d078">
-        <span class="btier">Bruiser</span>
-        <div class="btop"><div class="bspr">⚔️</div><div><div class="bnm">War Cleric</div><div class="brealm">Divine War</div></div></div>
-        <div class="bstats"><div>HP<b>24</b></div><div>AC<b>15</b></div><div>DMG<b>2d10</b></div></div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">👁️</div><div><div class="bnm">Dreaming Oracle</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
       </div>
-      <div class="beast" data-realm="DivineWar" style="--bc:#f4d078">
-        <span class="btier">Caster</span>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🦑</div><div><div class="bnm">Mind Flayer Spawn</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🫧</div><div><div class="bnm">Shoggoth Fragment</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">⭐</div><div><div class="bnm">Star-Spawn Horror</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🚪</div><div><div class="bnm">Herald of the Gate</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🌌</div><div><div class="bnm">That Which Woke</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Lovecraftian" style="--bc:#6bb0a0">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🌊</div><div><div class="bnm">The Drowned Chorus</div><div class="brealm">Cosmic Horror</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🕊️</div><div><div class="bnm">Fallen Acolyte</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🪔</div><div><div class="bnm">Censer Bearer</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">Skirmisher</span>
         <div class="btop"><div class="bspr">🏹</div><div><div class="bnm">Radiant Archer</div><div class="brealm">Divine War</div></div></div>
-        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>13</b></div><div>DMG<b>1d16</b></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
       </div>
-      <div class="beast" data-realm="DivineWar" style="--bc:#f4d078">
-        <span class="btier">Elite</span>
-        <div class="btop"><div class="bspr">🔥</div><div><div class="bnm">Fallen Seraph</div><div class="brealm">Divine War</div></div></div>
-        <div class="bstats"><div>HP<b>42</b></div><div>AC<b>16</b></div><div>DMG<b>2d16</b></div></div>
-      </div>
-      <div class="beast" data-realm="Underwater" style="--bc:#00b4d4">
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
         <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">⚔️</div><div><div class="bnm">War Cleric</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🏛️</div><div><div class="bnm">Temple Juggernaut</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">⛓️</div><div><div class="bnm">Chained Penitent</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">😇</div><div><div class="bnm">Fallen Seraph</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">🗡️</div><div><div class="bnm">Sword of the Choir</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🌟</div><div><div class="bnm">The Absent God</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="DivineWar" style="--bc:#d4b43c">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🛡️</div><div><div class="bnm">Last Angel of the Siege</div><div class="brealm">Divine War</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">Minion</span>
         <div class="btop"><div class="bspr">🦈</div><div><div class="bnm">Reef Stalker</div><div class="brealm">Sunken Realm</div></div></div>
-        <div class="bstats"><div>HP<b>12</b></div><div>AC<b>13</b></div><div>DMG<b>1d13</b></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
       </div>
-      <div class="beast" data-realm="Underwater" style="--bc:#00b4d4">
-        <span class="btier">Bruiser</span>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">Minion</span>
+        <div class="btop"><div class="bspr">🐍</div><div><div class="bnm">Glass Eel Swarm</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>8-13</b></div><div>AC<b>11</b></div><div>DMG<b>1d4</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🪸</div><div><div class="bnm">Coral Lancer</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>15-21</b></div><div>AC<b>13</b></div><div>DMG<b>1d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">Skirmisher</span>
+        <div class="btop"><div class="bspr">🧜</div><div><div class="bnm">Siren Caller</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>11-15</b></div><div>AC<b>12</b></div><div>DMG<b>2d8</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">Brute</span>
         <div class="btop"><div class="bspr">🐙</div><div><div class="bnm">Abyssal Brute</div><div class="brealm">Sunken Realm</div></div></div>
-        <div class="bstats"><div>HP<b>32</b></div><div>AC<b>14</b></div><div>DMG<b>2d13</b></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
       </div>
-      <div class="beast" data-realm="Underwater" style="--bc:#00b4d4">
-        <span class="btier">Caster</span>
-        <div class="btop"><div class="bspr">🧜‍♀️</div><div><div class="bnm">Siren Caller</div><div class="brealm">Sunken Realm</div></div></div>
-        <div class="bstats"><div>HP<b>17</b></div><div>AC<b>12</b></div><div>DMG<b>2d10</b></div></div>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">Brute</span>
+        <div class="btop"><div class="bspr">🦀</div><div><div class="bnm">Trench Crawler</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>26-35</b></div><div>AC<b>14</b></div><div>DMG<b>1d13</b></div></div>
       </div>
-      <div class="beast" data-realm="Underwater" style="--bc:#00b4d4">
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
         <span class="btier">Elite</span>
         <div class="btop"><div class="bspr">🐋</div><div><div class="bnm">Leviathan Spawn</div><div class="brealm">Sunken Realm</div></div></div>
-        <div class="bstats"><div>HP<b>46</b></div><div>AC<b>15</b></div><div>DMG<b>2d16</b></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">Elite</span>
+        <div class="btop"><div class="bspr">💧</div><div><div class="bnm">Pressure Wraith</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>40-50</b></div><div>AC<b>16</b></div><div>DMG<b>2d13</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🔱</div><div><div class="bnm">The Sunken Sovereign</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>77-98</b></div><div>AC<b>17</b></div><div>DMG<b>3d16</b></div></div>
+      </div>
+      <div class="beast" data-realm="Underwater" style="--bc:#4a9ed4">
+        <span class="btier">World Boss</span>
+        <div class="btop"><div class="bspr">🌀</div><div><div class="bnm">Old Fathoms</div><div class="brealm">Sunken Realm</div></div></div>
+        <div class="bstats"><div>HP<b>110-140</b></div><div>AC<b>18</b></div><div>DMG<b>2d16</b></div></div>
       </div>
     </div>
   </div>
@@ -867,6 +1168,9 @@
           <li><b>14 conditions</b> with severity tiers and damage types</li>
           <li><b>Ten classes</b> with real hit dice, kit and stat spreads</li>
           <li><b>Enemies that scale</b> to your party's level</li>
+          <li><b>100 foes in five tiers</b>, and encounters built from them</li>
+          <li><b>Two world bosses per realm</b> — one you build toward, one rare</li>
+          <li><b>Inventory that bites</b> — weight, attunement, charges, repair</li>
           <li><b>Crit & fumble tables</b> for dramatic swings</li>
           <li><b>Leveling, gold & 23-recipe crafting</b></li>
           <li><b>Rest, death saves & hazards</b></li>
@@ -932,7 +1236,7 @@
     <div class="fline">Native Windows · Solo & Multiplayer · Tabletop-simulator bridge</div>
     <div class="ftag">“The engine is ready. The DM awaits.”</div>
     <div class="pixstrip" style="max-width:280px;margin:0 auto"></div>
-    <div class="legal">© 2026 JUSTIN · ALL ORIGINAL IP · v1.5.2-BETA</div>
+    <div class="legal">© 2026 JUSTIN · ALL ORIGINAL IP · v1.5.3-BETA</div>
   </div>
 </footer>
 
@@ -996,19 +1300,43 @@
     "foes": [
       {
         "n": "Goblin Cutthroat",
-        "s": "HP 10 · AC 12 · 1d10"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
-        "n": "Bandit Brute",
-        "s": "HP 19 · AC 13 · 1d16"
+        "n": "Kobold Skulker",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
+      },
+      {
+        "n": "Bandit Outrider",
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
       },
       {
         "n": "Hedge Wizard",
-        "s": "HP 13 · AC 11 · 2d10"
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
       },
       {
         "n": "Ogre Marauder",
-        "s": "HP 41 · AC 14 · 2d13"
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Troll Reaver",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Black Knight",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Wyvern",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "The Auric Tyrant",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "Ashmaw the Elder",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1031,19 +1359,43 @@
     "foes": [
       {
         "n": "Recon Drone",
-        "s": "HP 11 · AC 14 · 1d10"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
-        "n": "Security Mech",
-        "s": "HP 29 · AC 16 · 2d10"
+        "n": "Scrap Servitor",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
         "n": "Plasma Trooper",
-        "s": "HP 17 · AC 13 · 2d13"
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
+      },
+      {
+        "n": "Psi-Operative",
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
+      },
+      {
+        "n": "Security Mech",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Siege Walker",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Void Stalker",
-        "s": "HP 36 · AC 15 · 2d16"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Hull Breacher",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "ARCHON, Awake",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "The Drifting Choir",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1066,19 +1418,43 @@
     "foes": [
       {
         "n": "Grave Ghoul",
-        "s": "HP 14 · AC 12 · 1d13"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
+      },
+      {
+        "n": "Carrion Rat Swarm",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
         "n": "Bloodless Thrall",
-        "s": "HP 22 · AC 13 · 1d16"
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
       },
       {
         "n": "Cackling Hag",
-        "s": "HP 18 · AC 12 · 2d10"
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
+      },
+      {
+        "n": "Flesh Golem",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Bell-Tower Brute",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Vampire Spawn",
-        "s": "HP 38 · AC 15 · 2d13"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Moonlit Lycan",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "The Pale Countess",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "The Thing In The Well",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1101,19 +1477,43 @@
     "foes": [
       {
         "n": "Scrap Raider",
-        "s": "HP 12 · AC 12 · 1d13"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
-        "n": "Mutant Brute",
-        "s": "HP 34 · AC 13 · 2d13"
+        "n": "Feral Scavenger",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
         "n": "Crossbow Scav",
-        "s": "HP 16 · AC 13 · 1d16"
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
+      },
+      {
+        "n": "Rad-Preacher",
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
+      },
+      {
+        "n": "Mutant Brute",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Armoured Wrecker",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Cult Enforcer",
-        "s": "HP 26 · AC 14 · 2d13"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Convoy Warlord",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "The Rust Prophet",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "Hollow King",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1136,19 +1536,43 @@
     "foes": [
       {
         "n": "Dire Wolf",
-        "s": "HP 13 · AC 13 · 1d13"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
-        "n": "Cave Brute",
-        "s": "HP 31 · AC 12 · 2d13"
+        "n": "Bog Lurker",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
         "n": "Spear Hunter",
-        "s": "HP 17 · AC 12 · 1d16"
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
+      },
+      {
+        "n": "Bone Shaman",
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
+      },
+      {
+        "n": "Cave Brute",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Mammoth Bull",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Tyrant Saurian",
-        "s": "HP 46 · AC 14 · 2d16"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Stone Titanling",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "The First Hunger",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
+      },
+      {
+        "n": "Skyfall Behemoth",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1171,19 +1595,43 @@
     "foes": [
       {
         "n": "Clockwork Sentry",
-        "s": "HP 14 · AC 15 · 1d13"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
-        "n": "Steam Golem",
-        "s": "HP 36 · AC 16 · 2d13"
+        "n": "Cog Scuttler",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
         "n": "Rivet Sniper",
-        "s": "HP 13 · AC 13 · 2d10"
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
+      },
+      {
+        "n": "Aether Technician",
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
+      },
+      {
+        "n": "Steam Golem",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Piston Enforcer",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Brass Colossus",
-        "s": "HP 48 · AC 17 · 2d16"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Guild Inquisitor",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "The Grand Escapement",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "Engine Nine",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1206,19 +1654,43 @@
     "foes": [
       {
         "n": "Pixie Trickster",
-        "s": "HP 10 · AC 14 · 1d10"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
+      },
+      {
+        "n": "Bramble Sprite",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
         "n": "Thorn Knight",
-        "s": "HP 24 · AC 15 · 1d16"
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
       },
       {
         "n": "Glamour Witch",
-        "s": "HP 17 · AC 12 · 2d10"
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
+      },
+      {
+        "n": "Oak Warden",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Frost Troll",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Unseelie Lord",
-        "s": "HP 40 · AC 15 · 2d13"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Hollow Stag",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "The Winter Queen",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "The Long Wanderer",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1241,19 +1713,43 @@
     "foes": [
       {
         "n": "Deep One",
-        "s": "HP 16 · AC 12 · 1d13"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
+      },
+      {
+        "n": "Twitching Acolyte",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
         "n": "Cultist Zealot",
-        "s": "HP 18 · AC 12 · 1d16"
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
+      },
+      {
+        "n": "Dreaming Oracle",
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
       },
       {
         "n": "Mind Flayer Spawn",
-        "s": "HP 19 · AC 13 · 2d13"
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Shoggoth Fragment",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Star-Spawn Horror",
-        "s": "HP 43 · AC 15 · 2d16"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Herald of the Gate",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "That Which Woke",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "The Drowned Chorus",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1276,19 +1772,43 @@
     "foes": [
       {
         "n": "Fallen Acolyte",
-        "s": "HP 13 · AC 13 · 1d13"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
-        "n": "War Cleric",
-        "s": "HP 24 · AC 15 · 2d10"
+        "n": "Censer Bearer",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
         "n": "Radiant Archer",
-        "s": "HP 17 · AC 13 · 1d16"
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
+      },
+      {
+        "n": "War Cleric",
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
+      },
+      {
+        "n": "Temple Juggernaut",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Chained Penitent",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Fallen Seraph",
-        "s": "HP 42 · AC 16 · 2d16"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Sword of the Choir",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "The Absent God",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "Last Angel of the Siege",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1311,19 +1831,43 @@
     "foes": [
       {
         "n": "Reef Stalker",
-        "s": "HP 12 · AC 13 · 1d13"
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
       },
       {
-        "n": "Abyssal Brute",
-        "s": "HP 32 · AC 14 · 2d13"
+        "n": "Glass Eel Swarm",
+        "s": "HP 8-13 \u00b7 AC 11 \u00b7 1d4"
+      },
+      {
+        "n": "Coral Lancer",
+        "s": "HP 15-21 \u00b7 AC 13 \u00b7 1d8"
       },
       {
         "n": "Siren Caller",
-        "s": "HP 17 · AC 12 · 2d10"
+        "s": "HP 11-15 \u00b7 AC 12 \u00b7 2d8"
+      },
+      {
+        "n": "Abyssal Brute",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
+      },
+      {
+        "n": "Trench Crawler",
+        "s": "HP 26-35 \u00b7 AC 14 \u00b7 1d13"
       },
       {
         "n": "Leviathan Spawn",
-        "s": "HP 46 · AC 15 · 2d16"
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "Pressure Wraith",
+        "s": "HP 40-50 \u00b7 AC 16 \u00b7 2d13"
+      },
+      {
+        "n": "The Sunken Sovereign",
+        "s": "HP 77-98 \u00b7 AC 17 \u00b7 3d16"
+      },
+      {
+        "n": "Old Fathoms",
+        "s": "HP 110-140 \u00b7 AC 18 \u00b7 2d16"
       }
     ],
     "hazards": [
@@ -1392,7 +1936,7 @@
      The no-JS fallback hrefs
      in the markup point at the Releases page so the buttons still work
      even if this script doesn't run. */
-  var DOWNLOAD_URL = "https://github.com/Dumdik/the-dm-awaits-download/releases/download/v1.5.2-beta/TheDMAwaits-Beta-Setup-1.5.2-beta.exe";
+  var DOWNLOAD_URL = "https://github.com/Dumdik/the-dm-awaits-download/releases/download/v1.5.3-beta/TheDMAwaits-Beta-Setup-1.5.3-beta.exe";
   document.querySelectorAll('a.js-download').forEach(function(a){ a.href = DOWNLOAD_URL; });
 </script>
 </body>
