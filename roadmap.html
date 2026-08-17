@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.className='js';</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap — The DM Awaits</title>
+<meta name="description" content="What you can play in The DM Awaits today, what is coming next, and what is being considered.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Share+Tech+Mono&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#08081a; --dkblue:#101030; --panel:#14122a; --panel2:#1b1838;
+    --gold:#c9a96e; --bright:#f4d078; --red:#c63c36; --green:#39c828;
+    --cyan:#00b4d4; --purple:#7846a0; --white:#ecebdc; --grey:#8a8aa0;
+    --line:rgba(201,169,110,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--white);font-family:'Share Tech Mono',monospace;
+    line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:'Cinzel',serif;letter-spacing:.02em}
+  ::selection{background:var(--gold);color:var(--black)}
+  .bg-layer{position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(ellipse at 50% 18%, rgba(120,70,160,.28), transparent 55%),
+    radial-gradient(ellipse at 50% 18%, rgba(0,180,212,.14), transparent 38%),
+    linear-gradient(180deg,#0b0b22 0%,#08081a 60%,#060610 100%);}
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .pixstrip{height:10px;width:100%;background-image:repeating-linear-gradient(90deg,
+    var(--gold) 0 10px, transparent 10px 20px, var(--red) 20px 30px, transparent 30px 40px,
+    var(--cyan) 40px 50px, transparent 50px 60px, var(--purple) 60px 70px, transparent 70px 80px,
+    var(--green) 80px 90px, transparent 90px 100px);image-rendering:pixelated;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:rgba(8,8,26,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:1.1rem;
+    color:var(--bright);letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand .gem{width:14px;height:14px;background:var(--cyan);
+    box-shadow:0 0 0 3px var(--black),0 0 0 5px var(--gold);transform:rotate(45deg)}
+  .navlinks{display:flex;gap:26px}
+  .navlinks a{color:var(--grey);text-decoration:none;font-size:.82rem;letter-spacing:.12em;
+    text-transform:uppercase;transition:color .2s,text-shadow .2s}
+  .navlinks a:hover,.navlinks a.on{color:var(--bright);text-shadow:0 0 12px rgba(244,208,120,.5)}
+  .dl{color:var(--black)!important;background:var(--bright);padding:7px 16px;border-radius:3px;
+    font-weight:700;text-shadow:none!important}
+  @media(max-width:760px){.navlinks a:not(.dl){display:none}}
+
+  header.rm{padding:70px 0 40px;text-align:center;position:relative}
+  header.rm h1{font-size:clamp(2rem,6vw,3.4rem);color:var(--bright);
+    text-shadow:0 0 28px rgba(244,208,120,.28);margin-bottom:14px}
+  header.rm p{color:var(--grey);max-width:640px;margin:0 auto;font-size:.95rem}
+  .stamp{display:inline-block;margin-top:20px;border:1px solid var(--line);border-radius:3px;
+    padding:6px 14px;font-size:.72rem;letter-spacing:.18em;color:var(--gold)}
+
+  .legendbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:34px 0 10px}
+  .legendbar span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);
+    border:1px solid var(--line);border-radius:20px;padding:5px 13px;display:flex;align-items:center;gap:7px}
+  .legendbar i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+  section.band{padding:46px 0 10px}
+  .bandhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .bandhead h2{font-size:1.5rem}
+  .bandhead .cnt{font-size:.72rem;letter-spacing:.14em;color:var(--grey)}
+  .bandnote{color:var(--grey);font-size:.85rem;margin-bottom:22px}
+  .rail{border-left:2px solid var(--rc);padding-left:22px;margin-left:5px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+  .card{background:linear-gradient(160deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);border-radius:8px;padding:16px 17px;position:relative;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--rc);
+    box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .card::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;
+    background:var(--rc);border-radius:3px;opacity:.85}
+  .card h3{font-size:1rem;color:var(--white);margin-bottom:7px;padding-left:9px}
+  .card p{font-size:.85rem;color:var(--grey);line-height:1.65;padding-left:9px}
+  /* No per-card rail dot: cards sit in a multi-column grid, so an absolutely
+     positioned marker only lands on the rail for the first column and floats
+     in the gutter for the rest. The rail line plus each card's accent bar
+     carries the timeline on its own. */
+
+  footer{padding:60px 0 40px;text-align:center;border-top:1px solid var(--line);margin-top:60px}
+  .fbrand{font-family:'Cinzel Decorative',serif;color:var(--bright);font-size:1.1rem;
+    letter-spacing:.08em;margin-bottom:10px}
+  .fline{color:var(--grey);font-size:.8rem}
+  .ftag{color:var(--gold);font-style:italic;margin:16px 0 18px;font-size:.85rem}
+  .legal{color:var(--grey);font-size:.68rem;letter-spacing:.12em;margin-top:14px}
+</style>
+</head>
+<body id="top">
+<div class="bg-layer"></div><div class="grain"></div>
+<div class="pixstrip"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html#top" class="brand"><span class="gem"></span>THE DM AWAITS</a>
+    <div class="navlinks">
+      <a href="index.html#about">The Game</a>
+      <a href="index.html#worlds">Worlds</a>
+      <a href="index.html#bestiary">Bestiary</a>
+      <a href="index.html#systems">Systems</a>
+      <a href="roadmap.html" class="on">Roadmap</a>
+      <a href="https://github.com/Dumdik/the-dm-awaits-download/releases/latest" class="dl">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="rm">
+  <div class="wrap">
+    <h1>The Road Ahead</h1>
+    <p>The DM Awaits is built in the open, one system at a time. Here is what you can play today,
+       what is coming, and what is still being argued about.</p>
+    <div class="stamp">CURRENT BUILD · v1.5.3-BETA</div>
+    <div class="legendbar">
+      <span><i style="background:var(--green)"></i>Playable now</span>
+      <span><i style="background:var(--cyan)"></i>In the next release</span>
+      <span><i style="background:var(--gold)"></i>Being built</span>
+      <span><i style="background:var(--purple)"></i>Planned</span>
+      <span><i style="background:var(--red)"></i>Being considered</span>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="shipped">
+  <div class="wrap" style="--rc:var(--green)">
+    <div class="bandhead">
+      <h2 style="color:var(--green)">Playable now</h2>
+      <span class="cnt">15 items</span>
+    </div>
+    <div class="bandnote">Everything here is in 1.5.3-beta, the build you can download today.</div>
+    <div class="rail">
+      <div class="cards">
+        <div class="card"><h3>A living AI Dungeon Master</h3><p>Narrates your world, remembers what you did, and reacts to it. Works with several AI providers, and still plays without any of them.</p></div>
+        <div class="card"><h3>Ten original worlds</h3><p>From shattered kingdoms to a drowned dominion. Each has its own tone, factions, hazards and creatures — no borrowed settings.</p></div>
+        <div class="card"><h3>Real dice combat</h3><p>d20 against armour class, criticals and fumbles, initiative, death saves. Every roll is shown to you.</p></div>
+        <div class="card"><h3>Turn economy and reactions</h3><p>An action, a bonus action and a reaction each round. Hold your action against a trigger and strike when it happens.</p></div>
+        <div class="card"><h3>Conditions that bite</h3><p>Fourteen of them, with severity tiers and damage types. A hot knife and dragonfire are both Burning, at very different intensities.</p></div>
+        <div class="card"><h3>A hundred creatures</h3><p>Ten per world across five tiers. Encounters are composed — a swarm, a patrol, a warband — not thrown together at random.</p></div>
+        <div class="card"><h3>World bosses</h3><p>Each world has a named antagonist you build toward, and a rare second boss that only becomes possible deep into a campaign.</p></div>
+        <div class="card"><h3>Ten classes that differ</h3><p>Hit dice, starting kit and ability spreads all follow your class. A tank in plate is not a caster in a robe.</p></div>
+        <div class="card"><h3>Inventory with weight</h3><p>Encumbrance, attunement limits, item charges, gear that wears out, and a smith to repair it. Generous enough that only hoarding hurts.</p></div>
+        <div class="card"><h3>Camps, watches and travel</h3><p>Set a guard, roll to spot trouble, rest properly — or badly. Travel draws real encounters with real consequences.</p></div>
+        <div class="card"><h3>Skill checks that matter</h3><p>Searching, talking your way out, slipping past. Failure costs you something without always costing a fight.</p></div>
+        <div class="card"><h3>Crafting and loot</h3><p>Twenty-three recipes, loot by rarity, a recurring fence, and gold that actually changes hands.</p></div>
+        <div class="card"><h3>Multiplayer</h3><p>Host a game for friends on your network. One person runs the world; everyone else brings a character.</p></div>
+        <div class="card"><h3>Tabletop Simulator bridge</h3><p>Drive the game from a Tabletop Simulator table, with dice and tokens on a real board.</p></div>
+        <div class="card"><h3>Android build</h3><p>Play on a phone or tablet, or join a friend’s desktop game from one.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="next">
+  <div class="wrap" style="--rc:var(--cyan)">
+    <div class="bandhead">
+      <h2 style="color:var(--cyan)">In the next release</h2>
+      <span class="cnt">1 item</span>
+    </div>
+    <div class="bandnote">Built and tested, waiting on the next build.</div>
+    <div class="rail">
+      <div class="cards">
+        <div class="card"><h3>Villain campaigns</h3><p>Play the antagonist instead of the hero. Bands of adventurers come for you in waves, each stronger than the last, and you gain power by doing harm rather than by adventuring. Losing is an ending, not a failure.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="building">
+  <div class="wrap" style="--rc:var(--gold)">
+    <div class="bandhead">
+      <h2 style="color:var(--gold)">Being built</h2>
+      <span class="cnt">4 items</span>
+    </div>
+    <div class="bandnote">Designed and under way.</div>
+    <div class="rail">
+      <div class="cards">
+        <div class="card"><h3>Barter and haggling</h3><p>Talk a price up or down as a real roll, trade item for item, and sell in bulk when your pack is full of junk.</p></div>
+        <div class="card"><h3>Merchants with finite gold</h3><p>A trader can run out of coin. A big haul may need more than one town — and a merchant who cannot pay will offer goods instead.</p></div>
+        <div class="card"><h3>Named loot</h3><p>Not “longsword +1” but a blade with a name and a history, which the world recognises and remembers.</p></div>
+        <div class="card"><h3>Magical loot</h3><p>Enchantments the combat system genuinely reads: damage riders, effects on hit, resistances, charges.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planned">
+  <div class="wrap" style="--rc:var(--purple)">
+    <div class="bandhead">
+      <h2 style="color:var(--purple)">Planned</h2>
+      <span class="cnt">4 items</span>
+    </div>
+    <div class="bandnote">Agreed direction, not yet started.</div>
+    <div class="rail">
+      <div class="cards">
+        <div class="card"><h3>Deeper crafting</h3><p>Recipes that consume real materials, with gathering that means something.</p></div>
+        <div class="card"><h3>Living factions</h3><p>Powers that act between your sessions, not just numbers that move when you do.</p></div>
+        <div class="card"><h3>Character progression</h3><p>Feats, resistances, spell slots by level, and multiclassing.</p></div>
+        <div class="card"><h3>Rewind and replay</h3><p>Take back a bad call. The rules are built as state changes, so this falls out of the foundations.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="exploring">
+  <div class="wrap" style="--rc:var(--red)">
+    <div class="bandhead">
+      <h2 style="color:var(--red)">Being considered</h2>
+      <span class="cnt">3 items</span>
+    </div>
+    <div class="bandnote">Ideas with real appeal and real open questions.</div>
+    <div class="rail">
+      <div class="cards">
+        <div class="card"><h3>An AI DM that can change the rules</h3><p>Letting the Dungeon Master apply real effects — the dragon breathes and the party is genuinely burning. The hard part is keeping it fair, which is why it is taking its time.</p></div>
+        <div class="card"><h3>Play over the internet</h3><p>Today multiplayer works across your own network. A hosted relay would let distant friends join.</p></div>
+        <div class="card"><h3>iOS</h3><p>The shared code is ready for it; the build needs a Mac.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">THE DM AWAITS</div>
+    <div class="fline">An AI-powered tabletop RPG — entirely original IP.</div>
+    <div class="fline">Plans change. Anything below “Playable now” may shift or be dropped.</div>
+    <div class="ftag">“The engine is ready. The DM awaits.”</div>
+    <div class="pixstrip" style="max-width:280px;margin:0 auto"></div>
+    <div class="legal">© 2026 JUSTIN · ALL ORIGINAL IP · v1.5.3-BETA</div>
+  </div>
+</footer>
+</body>
+</html>
